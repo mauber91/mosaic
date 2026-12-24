@@ -1,0 +1,725 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "system": "Return one compact JSON dashboard edit. No prose or data.\nForms: {\"op\":\"remove\",\"id\":N}, {\"op\":\"resize\",\"id\":N,\"width\":N}, {\"op\":\"update\",\"id\":N,\"type\":T}, {\"op\":\"add\",\"type\":T,\"metric\":\"spending\",\"by\":\"month\"}.\nT is \"line\", \"bar\" or \"donut\". IDs: 1 Total spend, 2 Purchase orders, 3 On-time delivery, 4 Monthly spend line, 5 Spend by category donut, 6 Supplier watchlist. Grid: 12 columns.",
+  "options": {
+    "temperature": 0,
+    "max_tokens": 512,
+    "reasoning_effort": "none",
+    "stream": true,
+    "stream_options": {
+      "include_usage": true
+    }
+  },
+  "schema": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "remove"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "id"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "resize"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "width": {
+            "type": "integer",
+            "enum": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              12
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "id",
+          "width"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "update"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "line",
+              "bar",
+              "donut"
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "id",
+          "type"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "enum": [
+              "add"
+            ]
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "line",
+              "bar",
+              "donut"
+            ]
+          },
+          "metric": {
+            "type": "string",
+            "enum": [
+              "spending"
+            ]
+          },
+          "by": {
+            "type": "string",
+            "enum": [
+              "month"
+            ]
+          }
+        },
+        "required": [
+          "op",
+          "type",
+          "metric",
+          "by"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "mode": "prompt",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 277,
+      "visible_ms": 360,
+      "total_ms": 774,
+      "decode_tps": 74.4
+    },
+    {
+      "mode": "schema",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 88,
+      "visible_ms": 538,
+      "total_ms": 538,
+      "decode_tps": 82.1
+    },
+    {
+      "mode": "schema",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 144,
+      "visible_ms": 560,
+      "total_ms": 560,
+      "decode_tps": 103.3
+    },
+    {
+      "mode": "prompt",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 85,
+      "visible_ms": 519,
+      "total_ms": 519,
+      "decode_tps": 98.9
+    },
+    {
+      "mode": "prompt",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "",
+      "parsed": null,
+      "correct": false,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 39,
+      "reasoning_tokens": 32,
+      "ttft_ms": 108,
+      "visible_ms": null,
+      "total_ms": 519,
+      "decode_tps": 92.5
+    },
+    {
+      "mode": "schema",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "{\"op\":\"update\",\"id\":4,\"type\":\"bar\"}",
+      "parsed": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 65,
+      "reasoning_tokens": 32,
+      "ttft_ms": 84,
+      "visible_ms": 530,
+      "total_ms": 702,
+      "decode_tps": 103.7
+    },
+    {
+      "mode": "schema",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 109,
+      "visible_ms": 515,
+      "total_ms": 596,
+      "decode_tps": 113.0
+    },
+    {
+      "mode": "prompt",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 75,
+      "visible_ms": 433,
+      "total_ms": 528,
+      "decode_tps": 121.3
+    },
+    {
+      "mode": "schema",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 105,
+      "visible_ms": 449,
+      "total_ms": 449,
+      "decode_tps": 107.7
+    },
+    {
+      "mode": "prompt",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 73,
+      "visible_ms": 234,
+      "total_ms": 534,
+      "decode_tps": 80.3
+    },
+    {
+      "mode": "prompt",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 111,
+      "visible_ms": 558,
+      "total_ms": 559,
+      "decode_tps": 96.2
+    },
+    {
+      "mode": "schema",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 80,
+      "visible_ms": 518,
+      "total_ms": 518,
+      "decode_tps": 98.2
+    },
+    {
+      "mode": "schema",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "{\"op\":\"update\",\"id\":4,\"type\":\"bar\"}",
+      "parsed": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 65,
+      "reasoning_tokens": 32,
+      "ttft_ms": 131,
+      "visible_ms": 526,
+      "total_ms": 691,
+      "decode_tps": 114.2
+    },
+    {
+      "mode": "prompt",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "",
+      "parsed": null,
+      "correct": false,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 39,
+      "reasoning_tokens": 32,
+      "ttft_ms": 72,
+      "visible_ms": null,
+      "total_ms": 517,
+      "decode_tps": 85.5
+    },
+    {
+      "mode": "prompt",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 111,
+      "visible_ms": 562,
+      "total_ms": 603,
+      "decode_tps": 111.7
+    },
+    {
+      "mode": "schema",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 73,
+      "visible_ms": 507,
+      "total_ms": 546,
+      "decode_tps": 116.2
+    },
+    {
+      "mode": "prompt",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 107,
+      "visible_ms": 519,
+      "total_ms": 519,
+      "decode_tps": 89.9
+    },
+    {
+      "mode": "schema",
+      "query": "Remove on-time delivery",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "parsed": {
+        "op": "remove",
+        "id": 3
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 38,
+      "reasoning_tokens": 16,
+      "ttft_ms": 84,
+      "visible_ms": 607,
+      "total_ms": 607,
+      "decode_tps": 70.7
+    },
+    {
+      "mode": "schema",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 113,
+      "visible_ms": 297,
+      "total_ms": 491,
+      "decode_tps": 113.7
+    },
+    {
+      "mode": "prompt",
+      "query": "Make total spend half width",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "parsed": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 44,
+      "reasoning_tokens": 16,
+      "ttft_ms": 76,
+      "visible_ms": 247,
+      "total_ms": 448,
+      "decode_tps": 115.6
+    },
+    {
+      "mode": "prompt",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "",
+      "parsed": null,
+      "correct": false,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 39,
+      "reasoning_tokens": 32,
+      "ttft_ms": 106,
+      "visible_ms": null,
+      "total_ms": 432,
+      "decode_tps": 116.6
+    },
+    {
+      "mode": "schema",
+      "query": "Turn the trend into bars",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "raw": "{\"op\":\"update\",\"id\":4,\"type\":\"bar\"}",
+      "parsed": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 191,
+      "output_tokens": 65,
+      "reasoning_tokens": 32,
+      "ttft_ms": 89,
+      "visible_ms": 405,
+      "total_ms": 601,
+      "decode_tps": 124.9
+    },
+    {
+      "mode": "schema",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 113,
+      "visible_ms": 282,
+      "total_ms": 563,
+      "decode_tps": 122.3
+    },
+    {
+      "mode": "prompt",
+      "query": "Add a bar chart of spending by month",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "raw": "{\"op\":\"add\",\"type\":\"bar\",\"metric\":\"spending\",\"by\":\"month\"}",
+      "parsed": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "correct": true,
+      "finish": "stop",
+      "input_tokens": 194,
+      "output_tokens": 56,
+      "reasoning_tokens": 16,
+      "ttft_ms": 69,
+      "visible_ms": 223,
+      "total_ms": 513,
+      "decode_tps": 123.9
+    }
+  ]
+}

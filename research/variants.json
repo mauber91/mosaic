@@ -1,0 +1,1211 @@
+{
+  "fixture": {
+    "title": "Fitness overview",
+    "widgets": [
+      {
+        "type": "line",
+        "title": "Daily workouts",
+        "labels": [
+          "Mon",
+          "Tue",
+          "Wed",
+          "Thu",
+          "Fri",
+          "Sat",
+          "Sun"
+        ],
+        "values": [
+          94,
+          101,
+          103,
+          112,
+          115,
+          91,
+          84
+        ],
+        "width": 6
+      },
+      {
+        "type": "donut",
+        "title": "Workouts by category",
+        "labels": [
+          "Strength",
+          "Cardio",
+          "Yoga"
+        ],
+        "values": [
+          320,
+          226,
+          154
+        ],
+        "width": 6
+      },
+      {
+        "type": "grouped",
+        "by": "day",
+        "title": "Workouts by category and day",
+        "width": 12
+      },
+      {
+        "type": "bar",
+        "title": "Spend by country ($K)",
+        "labels": [
+          "Mexico",
+          "Vietnam",
+          "India"
+        ],
+        "values": [
+          980,
+          840,
+          660
+        ],
+        "width": 6,
+        "style": {
+          "background": "dark",
+          "palette": "ocean"
+        }
+      }
+    ]
+  },
+  "rows": [
+    {
+      "i": 0,
+      "q": "Copy the background of Spend by country to the rest of the dashboard",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 643,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            "4",
+            "background"
+          ],
+          "read": {
+            "4": {
+              "background": "dark"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 472,
+            "completion_tokens": 12,
+            "total_tokens": 484
+          },
+          "elapsed": 333,
+          "finish": "stop"
+        },
+        {
+          "op": [
+            "set",
+            "1,2,3",
+            "background",
+            "dark"
+          ],
+          "usage": {
+            "prompt_tokens": 517,
+            "completion_tokens": 20,
+            "total_tokens": 537
+          },
+          "elapsed": 302,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 0,
+      "q": "Copy the background of Spend by country to the rest of the dashboard",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1562,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            4,
+            "background",
+            "backgroundHex"
+          ],
+          "read": {
+            "4": {
+              "background": "dark",
+              "backgroundHex": "#20293d"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 1633,
+            "completion_tokens": 54,
+            "total_tokens": 1687,
+            "completion_tokens_details": {
+              "reasoning_tokens": 8
+            }
+          },
+          "elapsed": 710,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            "1,2,3",
+            "background",
+            "@4.background"
+          ],
+          "usage": {
+            "prompt_tokens": 1708,
+            "completion_tokens": 70,
+            "total_tokens": 1778,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 847,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "q": "Match the backgrounds of widgets 1 and 3 to widget 4",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1637,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            "4",
+            "background",
+            "backgroundHex"
+          ],
+          "read": {
+            "4": {
+              "background": "dark",
+              "backgroundHex": "#20293d"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 1636,
+            "completion_tokens": 64,
+            "total_tokens": 1700,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 853,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            "1,3",
+            "background",
+            "dark"
+          ],
+          "usage": {
+            "prompt_tokens": 1713,
+            "completion_tokens": 65,
+            "total_tokens": 1778,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 777,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 1,
+      "q": "Match the backgrounds of widgets 1 and 3 to widget 4",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 425,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "set",
+            "1,3",
+            "background",
+            "@4.background"
+          ],
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 21,
+            "total_tokens": 507
+          },
+          "elapsed": 421,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "q": "Give all my widgets a dark background",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 351,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "set",
+            "all",
+            "background",
+            "dark"
+          ],
+          "usage": {
+            "prompt_tokens": 467,
+            "completion_tokens": 16,
+            "total_tokens": 483
+          },
+          "elapsed": 346,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 2,
+      "q": "Give all my widgets a dark background",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1363,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "list"
+          ],
+          "read": [
+            [
+              1,
+              "Daily workouts",
+              "line"
+            ],
+            [
+              2,
+              "Workouts by category",
+              "donut"
+            ],
+            [
+              3,
+              "Workouts by category and day",
+              "grouped"
+            ],
+            [
+              4,
+              "Spend by country ($K)",
+              "bar"
+            ]
+          ],
+          "usage": {
+            "prompt_tokens": 1628,
+            "completion_tokens": 43,
+            "total_tokens": 1671,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 578,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            "all",
+            "background",
+            "dark"
+          ],
+          "usage": {
+            "prompt_tokens": 1726,
+            "completion_tokens": 63,
+            "total_tokens": 1789,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 778,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "q": "Call the country chart Regional spend and switch its palette to forest",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1438,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            [
+              4
+            ],
+            "title",
+            "type",
+            "palette"
+          ],
+          "read": {
+            "4": {
+              "title": "Spend by country ($K)",
+              "type": "bar",
+              "palette": "ocean"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 1632,
+            "completion_tokens": 67,
+            "total_tokens": 1699,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 764,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            [
+              4
+            ],
+            "palette",
+            "forest",
+            "title",
+            "Regional spend"
+          ],
+          "usage": {
+            "prompt_tokens": 1722,
+            "completion_tokens": 53,
+            "total_tokens": 1775,
+            "completion_tokens_details": {
+              "reasoning_tokens": 0
+            }
+          },
+          "elapsed": 667,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 3,
+      "q": "Call the country chart Regional spend and switch its palette to forest",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 417,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "set",
+            4,
+            "title",
+            "Regional spend",
+            "palette",
+            "forest"
+          ],
+          "usage": {
+            "prompt_tokens": 471,
+            "completion_tokens": 23,
+            "total_tokens": 494
+          },
+          "elapsed": 413,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "q": "Let Daily workouts span all twelve columns",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 272,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "resize",
+            1,
+            12
+          ],
+          "usage": {
+            "prompt_tokens": 479,
+            "completion_tokens": 8,
+            "total_tokens": 487
+          },
+          "elapsed": 266,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 4,
+      "q": "Let Daily workouts span all twelve columns",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1234,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "list"
+          ],
+          "read": [
+            [
+              1,
+              "Daily workouts",
+              "line"
+            ],
+            [
+              2,
+              "Workouts by category",
+              "donut"
+            ],
+            [
+              3,
+              "Workouts by category and day",
+              "grouped"
+            ],
+            [
+              4,
+              "Spend by country ($K)",
+              "bar"
+            ]
+          ],
+          "usage": {
+            "prompt_tokens": 1629,
+            "completion_tokens": 43,
+            "total_tokens": 1672,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 575,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            1,
+            "width",
+            12
+          ],
+          "usage": {
+            "prompt_tokens": 1727,
+            "completion_tokens": 53,
+            "total_tokens": 1780,
+            "completion_tokens_details": {
+              "reasoning_tokens": 10
+            }
+          },
+          "elapsed": 655,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "q": "Show Daily workouts as a bar chart instead of a line",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 680,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "update",
+            1,
+            "bar"
+          ],
+          "usage": {
+            "prompt_tokens": 1633,
+            "completion_tokens": 55,
+            "total_tokens": 1688,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 673,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 5,
+      "q": "Show Daily workouts as a bar chart instead of a line",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 309,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "update",
+            1,
+            "bar"
+          ],
+          "usage": {
+            "prompt_tokens": 483,
+            "completion_tokens": 10,
+            "total_tokens": 493
+          },
+          "elapsed": 303,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "q": "Delete widget 2 from my dashboard",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 234,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "remove",
+            2
+          ],
+          "usage": {
+            "prompt_tokens": 477,
+            "completion_tokens": 6,
+            "total_tokens": 483
+          },
+          "elapsed": 227,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 6,
+      "q": "Delete widget 2 from my dashboard",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 639,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "remove",
+            "2"
+          ],
+          "usage": {
+            "prompt_tokens": 1627,
+            "completion_tokens": 51,
+            "total_tokens": 1678,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 632,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "q": "Add monthly spending as bars",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1301,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "list"
+          ],
+          "read": [
+            [
+              1,
+              "Daily workouts",
+              "line"
+            ],
+            [
+              2,
+              "Workouts by category",
+              "donut"
+            ],
+            [
+              3,
+              "Workouts by category and day",
+              "grouped"
+            ],
+            [
+              4,
+              "Spend by country ($K)",
+              "bar"
+            ]
+          ],
+          "usage": {
+            "prompt_tokens": 1625,
+            "completion_tokens": 43,
+            "total_tokens": 1668,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 519,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "add",
+            "bar",
+            "spending",
+            "month"
+          ],
+          "usage": {
+            "prompt_tokens": 1723,
+            "completion_tokens": 65,
+            "total_tokens": 1788,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 775,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 7,
+      "q": "Add monthly spending as bars",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 355,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "add",
+            "bar",
+            "spending",
+            "month"
+          ],
+          "usage": {
+            "prompt_tokens": 475,
+            "completion_tokens": 16,
+            "total_tokens": 491
+          },
+          "elapsed": 349,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "q": "Use serif for both widgets 1 and 2",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 358,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "set",
+            "1,2",
+            "font",
+            "serif"
+          ],
+          "usage": {
+            "prompt_tokens": 471,
+            "completion_tokens": 18,
+            "total_tokens": 489
+          },
+          "elapsed": 350,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 8,
+      "q": "Use serif for both widgets 1 and 2",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 809,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "set",
+            "1,2",
+            "font",
+            "serif"
+          ],
+          "usage": {
+            "prompt_tokens": 1632,
+            "completion_tokens": 65,
+            "total_tokens": 1697,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 802,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "q": "Check every widget's background. Only those with a dark background should use a mono font.",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1419,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            "all",
+            "title",
+            "background",
+            "font"
+          ],
+          "read": {
+            "1": {
+              "title": "Daily workouts",
+              "background": "default",
+              "font": "default"
+            },
+            "2": {
+              "title": "Workouts by category",
+              "background": "default",
+              "font": "default"
+            },
+            "3": {
+              "title": "Workouts by category and day",
+              "background": "default",
+              "font": "default"
+            },
+            "4": {
+              "title": "Spend by country ($K)",
+              "background": "dark",
+              "font": "default"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 1639,
+            "completion_tokens": 60,
+            "total_tokens": 1699,
+            "completion_tokens_details": {
+              "reasoning_tokens": 9
+            }
+          },
+          "elapsed": 704,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            "4",
+            "font",
+            "mono"
+          ],
+          "usage": {
+            "prompt_tokens": 1832,
+            "completion_tokens": 57,
+            "total_tokens": 1889,
+            "completion_tokens_details": {
+              "reasoning_tokens": 10
+            }
+          },
+          "elapsed": 708,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 9,
+      "q": "Check every widget's background. Only those with a dark background should use a mono font.",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 576,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            "all",
+            "background"
+          ],
+          "read": {
+            "1": {
+              "background": "default"
+            },
+            "2": {
+              "background": "default"
+            },
+            "3": {
+              "background": "default"
+            },
+            "4": {
+              "background": "dark"
+            }
+          },
+          "usage": {
+            "prompt_tokens": 478,
+            "completion_tokens": 12,
+            "total_tokens": 490
+          },
+          "elapsed": 318,
+          "finish": "stop"
+        },
+        {
+          "op": [
+            "set",
+            4,
+            "font",
+            "mono"
+          ],
+          "usage": {
+            "prompt_tokens": 565,
+            "completion_tokens": 14,
+            "total_tokens": 579
+          },
+          "elapsed": 253,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "q": "Look up the first value in Spend by country. Choose serif for its font if that value is above 900, mono otherwise.",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 530,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            4,
+            "values"
+          ],
+          "read": {
+            "4": {
+              "values": [
+                980,
+                840,
+                660
+              ]
+            }
+          },
+          "usage": {
+            "prompt_tokens": 486,
+            "completion_tokens": 10,
+            "total_tokens": 496
+          },
+          "elapsed": 286,
+          "finish": "stop"
+        },
+        {
+          "op": [
+            "set",
+            4,
+            "font",
+            "serif"
+          ],
+          "usage": {
+            "prompt_tokens": 533,
+            "completion_tokens": 14,
+            "total_tokens": 547
+          },
+          "elapsed": 236,
+          "finish": "stop"
+        }
+      ]
+    },
+    {
+      "i": 10,
+      "q": "Look up the first value in Spend by country. Choose serif for its font if that value is above 900, mono otherwise.",
+      "r": 0,
+      "protocol": "native",
+      "correct": true,
+      "ms": 1455,
+      "status": "Applied",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "get",
+            4,
+            "data",
+            "values",
+            "labels"
+          ],
+          "read": {
+            "4": {
+              "data": {
+                "labels": [
+                  "Mexico",
+                  "Vietnam",
+                  "India"
+                ],
+                "values": [
+                  980,
+                  840,
+                  660
+                ]
+              },
+              "values": [
+                980,
+                840,
+                660
+              ],
+              "labels": [
+                "Mexico",
+                "Vietnam",
+                "India"
+              ]
+            }
+          },
+          "usage": {
+            "prompt_tokens": 1647,
+            "completion_tokens": 56,
+            "total_tokens": 1703,
+            "completion_tokens_details": {
+              "reasoning_tokens": 7
+            }
+          },
+          "elapsed": 717,
+          "finish": "tool_calls"
+        },
+        {
+          "op": [
+            "set",
+            4,
+            "font",
+            "serif"
+          ],
+          "usage": {
+            "prompt_tokens": 1771,
+            "completion_tokens": 57,
+            "total_tokens": 1828,
+            "completion_tokens_details": {
+              "reasoning_tokens": 12
+            }
+          },
+          "elapsed": 731,
+          "finish": "tool_calls"
+        }
+      ]
+    },
+    {
+      "i": 11,
+      "q": "Delete widget 99 from my dashboard",
+      "r": 0,
+      "protocol": "native",
+      "correct": false,
+      "ms": 5993,
+      "status": "Failed",
+      "error": "Expected a single native function call.",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "list"
+          ],
+          "read": [
+            [
+              1,
+              "Daily workouts",
+              "line"
+            ],
+            [
+              2,
+              "Workouts by category",
+              "donut"
+            ],
+            [
+              3,
+              "Workouts by category and day",
+              "grouped"
+            ],
+            [
+              4,
+              "Spend by country ($K)",
+              "bar"
+            ]
+          ],
+          "usage": {
+            "prompt_tokens": 1627,
+            "completion_tokens": 43,
+            "total_tokens": 1670,
+            "completion_tokens_details": {
+              "reasoning_tokens": 16
+            }
+          },
+          "elapsed": 516,
+          "finish": "tool_calls"
+        },
+        {
+          "usage": {
+            "prompt_tokens": 1725,
+            "completion_tokens": 256,
+            "total_tokens": 1981,
+            "completion_tokens_details": {
+              "reasoning_tokens": 80
+            }
+          },
+          "elapsed": 2488,
+          "finish": "length",
+          "issue": "Expected a single native function call."
+        },
+        {
+          "usage": {
+            "prompt_tokens": 1731,
+            "completion_tokens": 256,
+            "total_tokens": 1987,
+            "completion_tokens_details": {
+              "reasoning_tokens": 93
+            }
+          },
+          "elapsed": 2989,
+          "finish": "length",
+          "issue": "Expected a single native function call."
+        }
+      ],
+      "after": {
+        "title": "Fitness overview",
+        "widgets": [
+          {
+            "type": "line",
+            "title": "Daily workouts",
+            "labels": [
+              "Mon",
+              "Tue",
+              "Wed",
+              "Thu",
+              "Fri",
+              "Sat",
+              "Sun"
+            ],
+            "values": [
+              94,
+              101,
+              103,
+              112,
+              115,
+              91,
+              84
+            ],
+            "width": 6
+          },
+          {
+            "type": "donut",
+            "title": "Workouts by category",
+            "labels": [
+              "Strength",
+              "Cardio",
+              "Yoga"
+            ],
+            "values": [
+              320,
+              226,
+              154
+            ],
+            "width": 6
+          },
+          {
+            "type": "grouped",
+            "by": "day",
+            "title": "Workouts by category and day",
+            "width": 12
+          },
+          {
+            "type": "bar",
+            "title": "Spend by country ($K)",
+            "labels": [
+              "Mexico",
+              "Vietnam",
+              "India"
+            ],
+            "values": [
+              980,
+              840,
+              660
+            ],
+            "width": 6,
+            "style": {
+              "background": "dark",
+              "palette": "ocean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "i": 11,
+      "q": "Delete widget 99 from my dashboard",
+      "r": 0,
+      "protocol": "compact",
+      "correct": true,
+      "ms": 289,
+      "status": "Failed",
+      "error": "Unknown or duplicate widget ID.",
+      "model": "thinkingmachines/inkling-2-mini",
+      "calls": [
+        {
+          "op": [
+            "remove",
+            99
+          ],
+          "usage": {
+            "prompt_tokens": 477,
+            "completion_tokens": 6,
+            "total_tokens": 483
+          },
+          "elapsed": 289,
+          "finish": "stop"
+        }
+      ]
+    }
+  ]
+}

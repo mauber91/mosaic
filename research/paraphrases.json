@@ -1,0 +1,347 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "runs": [
+    {
+      "mode": "bounded-array",
+      "query": "Get rid of the delivery KPI",
+      "expected": [
+        "remove",
+        3
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"remove\",3",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 6,
+        "total_tokens": 206
+      },
+      "ms": 380
+    },
+    {
+      "mode": "chat",
+      "query": "Get rid of the delivery KPI",
+      "expected": {
+        "op": "remove",
+        "id": 3
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"remove\",\"id\":3}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 38,
+        "total_tokens": 263,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 500
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Total spend should take six columns",
+      "expected": [
+        "resize",
+        1,
+        6
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"resize\",1,6",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 8,
+        "total_tokens": 207
+      },
+      "ms": 242
+    },
+    {
+      "mode": "chat",
+      "query": "Total spend should take six columns",
+      "expected": {
+        "op": "resize",
+        "id": 1,
+        "width": 6
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"resize\",\"id\":1,\"width\":6}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 224,
+        "completion_tokens": 44,
+        "total_tokens": 268,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 575
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Switch monthly spending to a bar chart",
+      "expected": [
+        "update",
+        4,
+        "bar"
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"update\",4,\"bar\"",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 10,
+        "total_tokens": 210
+      },
+      "ms": 267
+    },
+    {
+      "mode": "chat",
+      "query": "Switch monthly spending to a bar chart",
+      "expected": {
+        "op": "update",
+        "id": 4,
+        "type": "bar"
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"update\",\"id\":4,\"type\":\"bar\"}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 46,
+        "total_tokens": 271,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 585
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Add monthly spending as bars",
+      "expected": [
+        "add",
+        "bar",
+        "spending",
+        "month"
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"update\",4,\"bar\"",
+      "correct": false,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 10,
+        "total_tokens": 208
+      },
+      "ms": 304
+    },
+    {
+      "mode": "chat",
+      "query": "Add monthly spending as bars",
+      "expected": {
+        "op": "add",
+        "type": "bar",
+        "metric": "spending",
+        "by": "month"
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"update\",\"id\":4,\"type\":\"bar\"}",
+      "correct": false,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 223,
+        "completion_tokens": 46,
+        "total_tokens": 269,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 571
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Add grouped workout bars by day",
+      "expected": [
+        "add",
+        "grouped",
+        "workouts",
+        "day"
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"add\",\"grouped\",\"workouts\",\"day\"",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 18,
+        "total_tokens": 218
+      },
+      "ms": 415
+    },
+    {
+      "mode": "chat",
+      "query": "Add grouped workout bars by day",
+      "expected": {
+        "op": "add",
+        "type": "grouped",
+        "metric": "workouts",
+        "by": "day"
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"add\",\"type\":\"grouped\",\"metric\":\"workouts\",\"by\":\"day\"}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 58,
+        "total_tokens": 283,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 836
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Delete widget 55",
+      "expected": [
+        "clarify"
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"clarify\"",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 4,
+        "total_tokens": 201
+      },
+      "ms": 207
+    },
+    {
+      "mode": "chat",
+      "query": "Delete widget 55",
+      "expected": {
+        "op": "clarify"
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"clarify\"}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 222,
+        "completion_tokens": 32,
+        "total_tokens": 254,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 411
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Make the supplier table full width",
+      "expected": [
+        "resize",
+        6,
+        12
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"resize\",6,12",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 8,
+        "total_tokens": 207
+      },
+      "ms": 243
+    },
+    {
+      "mode": "chat",
+      "query": "Make the supplier table full width",
+      "expected": {
+        "op": "resize",
+        "id": 6,
+        "width": 12
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"resize\",\"id\":6,\"width\":12}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 224,
+        "completion_tokens": 44,
+        "total_tokens": 268,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 563
+    },
+    {
+      "mode": "bounded-array",
+      "query": "Change spend by category to a line",
+      "expected": [
+        "update",
+        5,
+        "line"
+      ],
+      "prefix": "[",
+      "suffix": "]",
+      "raw": "\"update\",5,\"line\"",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 200,
+        "completion_tokens": 10,
+        "total_tokens": 210
+      },
+      "ms": 256
+    },
+    {
+      "mode": "chat",
+      "query": "Change spend by category to a line",
+      "expected": {
+        "op": "update",
+        "id": 5,
+        "type": "line"
+      },
+      "prefix": "",
+      "suffix": "",
+      "raw": "{\"op\":\"update\",\"id\":5,\"type\":\"line\"}",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 46,
+        "total_tokens": 271,
+        "completion_tokens_details": {
+          "reasoning_tokens": 16
+        }
+      },
+      "ms": 591
+    }
+  ]
+}

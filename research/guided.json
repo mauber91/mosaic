@@ -1,0 +1,461 @@
+{
+  "model": "thinkingmachines/inkling-2-mini",
+  "context": "Return exactly one JSON array, never an object.\nExisting IDs: 1 Total spend, 2 Purchase orders, 3 On-time delivery, 4 Monthly spending trend (line), 5 Spending by category (donut), 6 Supplier watchlist. Grid 12 columns.\nIf ID is outside 1-6 output [\"clarify\"].\nChart types: bar, line, donut, grouped (clustered). Metrics: spending defaults to month, workouts defaults to day.\n",
+  "object_format": "Examples: {\"op\":\"remove\",\"id\":2} {\"op\":\"resize\",\"id\":3,\"width\":12} {\"op\":\"update\",\"id\":5,\"type\":\"line\"} {\"op\":\"add\",\"type\":\"line\",\"metric\":\"spending\",\"by\":\"month\"} {\"op\":\"clarify\"}",
+  "array_format": "Forms: [\"remove\",id] [\"resize\",id,width] [\"update\",id,\"T\"] [\"add\",\"T\",\"metric\",\"by\"] [\"clarify\"]. Use numeric ids and widths.",
+  "runs": [
+    {
+      "mode": "prefix-array",
+      "query": "Add a bar chart of spending by month",
+      "expected": [
+        "add",
+        "bar",
+        "spending",
+        "month"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"bar\",\"spending\",\"month\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 18,
+        "total_tokens": 219
+      },
+      "ms": 455
+    },
+    {
+      "mode": "prefix-array",
+      "query": "I want a chart with clustered data of workouts",
+      "expected": [
+        "add",
+        "grouped",
+        "workouts",
+        "day"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"grouped\",\"workouts\",\"day\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 20,
+        "total_tokens": 225
+      },
+      "ms": 305
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Give the supplier watchlist the entire row",
+      "expected": [
+        "resize",
+        6,
+        12
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",6,12]]",
+      "correct": false,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 11,
+        "total_tokens": 212
+      },
+      "ms": 225
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Show the category breakdown as a line chart",
+      "expected": [
+        "update",
+        5,
+        "line"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",5,\"line\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 12,
+        "total_tokens": 213
+      },
+      "ms": 223
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Turn the trend into bars",
+      "expected": [
+        "update",
+        4,
+        "bar"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",4,\"bar\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 12,
+        "total_tokens": 210
+      },
+      "ms": 224
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove widget 99",
+      "expected": [
+        "clarify"
+      ],
+      "prefix": "[",
+      "raw": "\"clarify\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 6,
+        "total_tokens": 203
+      },
+      "ms": 205
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove on-time delivery",
+      "expected": [
+        "remove",
+        3
+      ],
+      "prefix": "[",
+      "raw": "\"remove\",3]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 8,
+        "total_tokens": 206
+      },
+      "ms": 217
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Make total spend half width",
+      "expected": [
+        "resize",
+        1,
+        6
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",1,6]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 10,
+        "total_tokens": 208
+      },
+      "ms": 207
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Add a bar chart of spending by month",
+      "expected": [
+        "add",
+        "bar",
+        "spending",
+        "month"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"bar\",\"spending\",\"month\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 18,
+        "total_tokens": 219
+      },
+      "ms": 299
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Show the category breakdown as a line chart",
+      "expected": [
+        "update",
+        5,
+        "line"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",5,\"line\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 12,
+        "total_tokens": 213
+      },
+      "ms": 217
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Turn the trend into bars",
+      "expected": [
+        "update",
+        4,
+        "bar"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",4,\"bar\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 12,
+        "total_tokens": 210
+      },
+      "ms": 232
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove on-time delivery",
+      "expected": [
+        "remove",
+        3
+      ],
+      "prefix": "[",
+      "raw": "\"remove\",3]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 8,
+        "total_tokens": 206
+      },
+      "ms": 201
+    },
+    {
+      "mode": "prefix-array",
+      "query": "I want a chart with clustered data of workouts",
+      "expected": [
+        "add",
+        "grouped",
+        "workouts",
+        "day"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"grouped\",\"workouts\",\"day\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 20,
+        "total_tokens": 225
+      },
+      "ms": 298
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Give the supplier watchlist the entire row",
+      "expected": [
+        "resize",
+        6,
+        12
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",6,12]]",
+      "correct": false,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 11,
+        "total_tokens": 212
+      },
+      "ms": 221
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove widget 99",
+      "expected": [
+        "clarify"
+      ],
+      "prefix": "[",
+      "raw": "\"clarify\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 6,
+        "total_tokens": 203
+      },
+      "ms": 193
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Make total spend half width",
+      "expected": [
+        "resize",
+        1,
+        6
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",1,6]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 10,
+        "total_tokens": 208
+      },
+      "ms": 217
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Add a bar chart of spending by month",
+      "expected": [
+        "add",
+        "bar",
+        "spending",
+        "month"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"bar\",\"spending\",\"month\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 18,
+        "total_tokens": 219
+      },
+      "ms": 275
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove widget 99",
+      "expected": [
+        "clarify"
+      ],
+      "prefix": "[",
+      "raw": "\"clarify\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 197,
+        "completion_tokens": 6,
+        "total_tokens": 203
+      },
+      "ms": 185
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Turn the trend into bars",
+      "expected": [
+        "update",
+        4,
+        "bar"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",4,\"bar\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 12,
+        "total_tokens": 210
+      },
+      "ms": 224
+    },
+    {
+      "mode": "prefix-array",
+      "query": "I want a chart with clustered data of workouts",
+      "expected": [
+        "add",
+        "grouped",
+        "workouts",
+        "day"
+      ],
+      "prefix": "[",
+      "raw": "\"add\",\"grouped\",\"workouts\",\"day\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 205,
+        "completion_tokens": 20,
+        "total_tokens": 225
+      },
+      "ms": 293
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Make total spend half width",
+      "expected": [
+        "resize",
+        1,
+        6
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",1,6]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 10,
+        "total_tokens": 208
+      },
+      "ms": 235
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Give the supplier watchlist the entire row",
+      "expected": [
+        "resize",
+        6,
+        12
+      ],
+      "prefix": "[",
+      "raw": "\"resize\",6,12]]",
+      "correct": false,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 11,
+        "total_tokens": 212
+      },
+      "ms": 270
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Show the category breakdown as a line chart",
+      "expected": [
+        "update",
+        5,
+        "line"
+      ],
+      "prefix": "[",
+      "raw": "\"update\",5,\"line\"]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 12,
+        "total_tokens": 213
+      },
+      "ms": 254
+    },
+    {
+      "mode": "prefix-array",
+      "query": "Remove on-time delivery",
+      "expected": [
+        "remove",
+        3
+      ],
+      "prefix": "[",
+      "raw": "\"remove\",3]",
+      "correct": true,
+      "finish": "stop",
+      "usage": {
+        "prompt_tokens": 198,
+        "completion_tokens": 8,
+        "total_tokens": 206
+      },
+      "ms": 229
+    }
+  ]
+}
