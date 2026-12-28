@@ -149,6 +149,25 @@
     form:focus-within {
       border-color: var(--a);
     }
+    #speak { touch-action:none; user-select:none; -webkit-touch-callout:none; white-space: nowrap; }
+    #speak[aria-pressed="true"] {
+      background: #f1edff;
+      border-color: var(--a);
+      color: #4535bf;
+    }
+    #voiceOptions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 16px;
+      margin: 11px 0 0;
+      color: #585e76;
+      font-size: 12px;
+    }
+    #voiceOptions[hidden] { display: none; }
+    #voiceOptions label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    #voiceOptions input { accent-color: var(--a); }
+    #voiceStatus { color: #4535bf; }
     .primary {
       background: var(--a);
       color: white;
@@ -195,7 +214,7 @@
     }
     article {
       grid-column: span var(--w);
-      background: white;
+      background: var(--widget-background, white);
       border: 1px solid var(--b);
       box-shadow: 0 2px 4px #27295804;
       border-radius: 17px;
@@ -209,14 +228,20 @@
       flex: 1;
       overflow-wrap: anywhere;
     }
-    article[data-background="dark"] {
-      background:#20293d; color:#f6f7ff; --m:#c8d2e6;
+    article[data-tone="dark"] {
+      color:#f6f7ff; --m:#c8d2e6; --table-header:#39445c;
     }
-    article[data-background="dark"] :is(th,.track) { background:#39445c; }
-    article[data-background="dark"] :is(td,th) { border-color:#46526b; }
-    article[data-background="dark"] .hole { background:#20293d; }
-    article[data-background="dark"] .tool { background:transparent; }
-    article[data-background="light"] { background:#eff3fc; }
+    article[data-tone="dark"] .track { background:#39445c; }
+    article[data-tone="dark"] :is(td,th) { border-color:#46526b; }
+    article[data-tone="dark"] .tool, article[data-custom-background="true"] .tool { background:transparent; }
+    article[data-custom-background="true"] {
+      color:var(--widget-text);
+      --m:var(--widget-text);
+      --table-header:var(--widget-background);
+    }
+    article[data-custom-background="true"] .track {
+      background:color-mix(in srgb, var(--widget-background) 86%, var(--widget-text));
+    }
     article[data-font="serif"] { font-family:Georgia,serif; }
     article[data-font="mono"] { font-family:Consolas,monospace; }
     article[data-size="small"] h3 { font-size:13px; }
@@ -224,6 +249,8 @@
     #options input, #options select { width:100%; margin-top:4px; }
     #options input { border:1px solid var(--b); padding:8px; border-radius:8px; }
     #options input[type=color] { padding:3px; height:34px; }
+    .background-fields { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; grid-column:1/-1; }
+    #options .background-fields input[type=color] { width:52px; height:39px; }
     .appearance { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
     .tool {
       border: 0;
@@ -320,7 +347,7 @@
       display: grid;
       place-content: center;
       border-radius: 100%;
-      background: white;
+      background: var(--widget-background, white);
       width: 72%;
       height: 72%;
       text-align: center;
@@ -375,10 +402,25 @@
       border-bottom: 1px solid #eeeef4;
     }
     th {
-      background: #f7f8fb;
+      background: var(--table-header, #f7f8fb);
       color: var(--m);
       font-weight: 500;
     }
+    article[data-accent="true"] th {
+      background: color-mix(in srgb, var(--accent) 14%, var(--table-header, #f7f8fb));
+      border-bottom-color: var(--accent);
+    }
+    article[data-tone="dark"][data-accent="true"] th {
+      background: color-mix(in srgb, var(--accent) 24%, var(--table-header));
+    }
+    article[data-custom-background="true"][data-accent="true"] th {
+      background: var(--table-header);
+    }
+    #versionsList button { display:block; width:100%; margin:10px 0; text-align:left; white-space:normal; overflow-wrap:anywhere }
+    #preview { width:min(720px,94vw) }
+    #previewBody { padding:16px; border-radius:14px; margin-bottom:16px }
+    .component { width:100%; height:340px; display:block; border:0; margin-top:10px }
+    #grid article { min-width:0; overflow:auto }
     dialog {
       border: 1px solid var(--b);
       border-radius: 18px;
@@ -418,6 +460,10 @@
       margin-top: 14px;
       line-height: 1.65;
       overflow-wrap: anywhere;
+    }
+    article[data-accent="true"] .widget-body > p {
+      border-inline-start: 3px solid var(--accent);
+      padding-inline-start: 12px;
     }
     label {
       display: block;
@@ -551,6 +597,22 @@
     .custom-row strong { margin-inline-start:auto }
     .custom-row .track { min-width:55px; flex:1 }
     @container (max-width:410px) { .tiles { grid-template-columns:1fr } }
+    .vega-plot { margin-top:18px; overflow:auto }
+    .vega-plot svg { display:block; width:100%; min-width:280px; height:auto; max-height:380px }
+    .vega-plot output { display:block; color:var(--m); font-size:12px; margin:8px 0 0; min-height:18px }
+    .vega-plot [tabindex] { cursor:pointer }
+    .vega-plot .mark-text.role-mark { pointer-events:none }
+    .vega-plot [tabindex]:is(:focus,:hover) { stroke:var(--widget-text); stroke-width:2px; outline:none }
+    #catalog { width:min(720px,94vw) }
+    #catalog details { border-top:1px solid var(--b); padding:14px 0 }
+    #catalog summary { color:var(--a); font-weight:600 }
+    #catalog summary span { float:right; font-weight:400 }
+    #catalog .row { margin-bottom:12px }
+    #catalog p { margin:8px 0 }
+    #catalogButton { border:1px solid #dedcf9 }
+    #queryInfo { grid-column:1/-1; overflow-wrap:anywhere; font-size:13px }
+    .query-kpi { display:flex; flex-wrap:wrap; align-items:baseline; gap:8px; margin-top:12px }
+    .query-kpi small { font-size:14px }
   </style>
   <header>
     <nav>
@@ -573,9 +635,15 @@
         aria-label="Dashboard prompt"
         placeholder="What would you like to see or change?"
         required
-      ></textarea
-      ><button id="send" class="primary">Generate</button>
+      ></textarea>
+      <button id="speak" type="button" aria-pressed="false" aria-describedby="voicePrivacy" hidden>Hold to speak</button>
+      <button id="send" class="primary">Generate</button>
     </form>
+    <div id="voiceOptions" hidden>
+      <label><input id="voiceSubmit" type="checkbox" checked /> Send after speaking</label>
+      <span id="voicePrivacy">Your browser may process audio online.</span>
+      <span id="voiceStatus" role="status"></span>
+    </div>
     <div class="row" id="ideas">
       <small>Try asking</small>
     </div>
@@ -588,6 +656,9 @@
           <select id="protocol">
             <option value="compact">Compact JSON</option>
             <option value="native">Native functions</option>
+            <option value="hybrid">Hybrid (experimental)</option>
+            <option value="mobius">MOBIUS + chat</option>
+            <option value="mobius-only">MOBIUS only (benchmark)</option>
           </select>
         </label>
         <select id="runList" aria-label="Run history"></select>
@@ -597,9 +668,9 @@
     </details>
     <section>
       <h1 id="title"></h1>
-      <span class="tag">Sample data</span
+      <button class="tag" id="catalogButton" aria-haspopup="dialog">Sample data ↗</button
       ><button id="undo" class="push">↶ Undo</button
-      ><button id="reset">Reset</button><button id="code">{ } JSON</button>
+      ><button id="versions" aria-haspopup="dialog">History</button><button id="reset">Reset</button><button id="code">{ } JSON</button>
     </section>
     <div id="grid"></div>
     <footer>
@@ -607,6 +678,24 @@
       ><span class="push" id="timing"></span>
     </footer>
   </main>
+  <dialog id="versionsDialog" aria-labelledby="versionsTitle">
+    <h2 id="versionsTitle">Dashboard history</h2>
+    <p>Restore a previous version. Up to 30 snapshots are kept in this browser.</p>
+    <div id="versionsList"></div>
+    <button onclick="this.closest('dialog').close()">Close</button>
+  </dialog>
+  <dialog id="preview" aria-labelledby="previewTitle">
+    <h2 id="previewTitle">Preview component</h2>
+    <p id="previewName"></p>
+    <div id="previewBody"></div>
+    <form method="dialog"><button value="cancel">Discard</button> <button class="primary" value="apply">Apply</button></form>
+  </dialog>
+  <dialog id="catalog" aria-labelledby="catalogTitle">
+    <div class="row"><h2 id="catalogTitle">Data catalog</h2>
+      <button class="push" onclick="this.closest('dialog').close()">Close</button></div>
+    <p>Explore the local samples and preview up to five rows. Each dataset is independent.</p>
+    <div id="datasets"></div>
+  </dialog>
   <dialog id="settings">
     <h2>Local model</h2>
     <p>OpenAI-compatible server<br /><code>http://127.0.0.1:1234/v1</code></p>
@@ -633,1699 +722,7 @@
     <pre id="source"></pre>
     <button onclick="spec.close()">Close</button>
   </dialog>
-  <script>
-    const $ = (id) => document.getElementById(id),
-      esc = (x) =>
-        String(x).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
-    const initial = {
-      title: "Sourcing overview",
-      widgets: [
-        {
-          type: "kpi",
-          title: "Total spend",
-          value: "$2.48M",
-          note: "+12.4% vs May",
-          width: 4,
-          values: [4, 5, 4, 8, 6, 7, 10, 8, 13, 12, 16],
-        },
-        {
-          type: "kpi",
-          title: "Purchase orders",
-          value: "1,284",
-          note: "+8.2% vs May",
-          width: 4,
-          values: [4, 7, 7, 6, 10, 12, 9, 13, 11, 12, 15],
-        },
-        {
-          type: "kpi",
-          title: "On-time delivery",
-          value: "94.6%",
-          note: "−1.2 pp vs May",
-          width: 4,
-          values: [14, 16, 10, 13, 11, 15, 12, 13, 7, 10, 8],
-        },
-        {
-          type: "line",
-          title: "Monthly spend ($M)",
-          width: 7,
-          labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-          values: [1.24, 1.86, 1.53, 2.31, 2.206, 2.48],
-        },
-        {
-          type: "donut",
-          title: "Spend by category",
-          width: 5,
-          labels: ["Apparel", "Home", "Electronics", "Other"],
-          values: [42, 29, 18, 11],
-        },
-        {
-          type: "table",
-          title: "Supplier watchlist",
-          width: 12,
-          labels: [
-            "Supplier",
-            "Country",
-            "Open orders",
-            "Overdue",
-            "On-time delivery",
-          ],
-          rows: [
-            ["Sierra Textiles", "Mexico", 84, 9, "89.3%"],
-            ["Pacific Works", "Vietnam", 76, 5, "93.4%"],
-            ["Atlas Home", "India", 65, 2, "96.9%"],
-          ],
-        },
-      ],
-    };
-    let state = initial,
-      historyStack = [],
-      model = "",
-      controller,
-      revision = 0;
-    const colors = [
-      "#6753e9",
-      "#26b6a1",
-      "#ff9667",
-      "#b6a7ff",
-      "#6e9fea",
-      "#ee709e",
-      "#ddbb53",
-      "#8bc58a",
-    ];
-    const palettes = {
-      default: colors,
-      ocean: ["#1474ce","#00a49a","#6449be","#4eb6e6","#165792","#47a479","#b175cc","#617fae"],
-      sunset: ["#ed6339","#cb3875","#f0a124","#8d4fbd","#ff8978","#bb5928","#bc7ea9","#e55353"],
-      forest: ["#138566","#73aa35","#1e768c","#d5a02a","#456646","#51c3a4","#7b8134","#227a42"],
-    };
-    const namedColors = {red:"#dc3545",blue:"#2563eb",green:"#15803d",orange:"#ea580c",
-      yellow:"#eab308",purple:"#7c3aed",pink:"#db2777",teal:"#0d9488",black:"#111827",white:"#ffffff"};
-    const commonProps = {background:["default","dark","light"],font:["default","serif","mono"],
-      size:["default","small","large"]};
-    const chartProps = {...commonProps,palette:Object.keys(palettes),color:"hex"};
-    const properties = {bar:chartProps,line:chartProps,grouped:chartProps,donut:chartProps,
-      kpi:chartProps,note:commonProps,table:commonProps};
-    function validStyle(type,key,value) {
-      const rule = properties[type]?.[key];
-      return typeof value==="string" && (rule==="hex" ? /^#[0-9a-f]{6}$/i.test(value)
-        : Array.isArray(rule) && rule.includes(value));
-    }
-    function setStyle(w,key,value) {
-      if (key==="color" && Object.hasOwn(namedColors,value)) value=namedColors[value];
-      if (!validStyle(w.type,key,value)) throw Error("Unsupported style. Try a palette, hex color, background, font or title size.");
-      const style = {...w.style};
-      if (key==="palette") delete style.color;
-      if (value==="default") delete style[key];
-      else style[key]=value;
-      return {...w,style};
-    }
-    function chartColors(w) {
-      const base = palettes[w.style?.palette || "default"];
-      return w.style?.color ? [w.style.color,...base.slice(1)] : base;
-    }
-    function normalize(s) {
-      if (
-        !s ||
-        !Array.isArray(s.widgets) ||
-        s.widgets.length > 12 ||
-        !s.widgets.length
-      )
-        throw Error("Expected 1–12 widgets");
-      const str = (x) => String(x ?? "").slice(0, 160),
-        list = (a) => (Array.isArray(a) ? a.slice(0, 20) : []);
-      return {
-        title: str(s.title) || "My dashboard",
-        widgets: s.widgets.map((w) => {
-          let type =
-            { metric: "kpi", pie: "donut", chart: "bar", text: "note" }[
-              w.type
-            ] || w.type;
-          let a = {
-            type,
-            title: str(w.title) || "Untitled",
-            width: [3, 4, 5, 6, 7, 8, 9, 12].includes(+w.width)
-              ? +w.width
-              : type === "kpi"
-                ? 4
-                : type === "table"
-                  ? 12
-                  : 6,
-          };
-          if (w.style) a.style = Object.fromEntries(Object.entries(w.style)
-            .filter(([key,value])=>validStyle(type,key,value)));
-          let v = list(w.values).map(Number),
-            l = list(w.labels).map(str);
-          if (!v.every(Number.isFinite))
-            throw Error("Expected numeric chart values");
-          if (type === "grouped") return {...a,by:w.by==="category" ? "category" : "day"};
-          if (type === "kpi" && w.value != null)
-            return { ...a, value: str(w.value), note: str(w.note), values: v };
-          if (type === "note") return { ...a, note: str(w.note || w.value) };
-          if (
-            type === "table" &&
-            l.length &&
-            Array.isArray(w.rows) &&
-            w.rows.every(Array.isArray)
-          )
-            return {
-              ...a,
-              labels: l,
-              rows: list(w.rows).map((r) => l.map((_, i) => str(r[i]))),
-            };
-          if (
-            ["bar", "line", "donut"].includes(type) &&
-            v.length &&
-            v.length === l.length
-          ) {
-            if (type === "donut" && (v.some((n) => n < 0) || !v.some(Boolean)))
-              throw Error("Invalid donut values");
-            return { ...a, labels: l, values: v };
-          }
-          throw Error("Invalid " + str(type) + " widget");
-        }).map((widget,i)=>{
-          const saved=s.widgets[i];
-          if (saved.options) widget=configureOptions(widget,saved.options);
-          if (saved.composition) widget={...widget,composition:validatePlan(widget,saved.composition)};
-          return widget;
-        }),
-      };
-    }
-    function plot(v, l, id, c, w) {
-      if (v.length < 2) return "";
-      let lo = Math.min(...v, l ? 0 : Infinity),
-        hi = Math.max(...v, l ? 0 : -Infinity);
-      if (hi === lo) hi++;
-      let y = (n) => 100 - ((n - lo) * 100) / (hi - lo),
-        pts = v.map((n, i) => [(i * 300) / (v.length - 1), y(n)]);
-      let path = "M" + pts.join(" L"),
-        svg =
-          '<svg preserveAspectRatio="none" viewBox="0 0 300 100" class="' +
-          (l ? "plot" : "spark") +
-          '"><defs><linearGradient id="g' +
-          id +
-          '" x2="0" y2="1"><stop stop-color="' +
-          c +
-          '" stop-opacity=".24"/><stop offset="1" stop-color="' +
-          c +
-          '" stop-opacity=".01"/></linearGradient></defs>';
-      if (l)
-        for (let j = 0; j < 5; j++)
-          svg +=
-            '<path d="M0 ' +
-            j * 25 +
-            'h300" stroke="#e6e8f0" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>';
-      svg +=
-        '<path d="' +
-        path +
-        ' L300 100H0Z" fill="url(#g' +
-        id +
-        ')"/><path d="' +
-        path +
-        '" fill="none" stroke="' +
-        c +
-        '" stroke-linejoin="round" stroke-width="3" vector-effect="non-scaling-stroke"/>';
-      if (l)
-        pts.forEach(
-          ([x, y], i) =>
-            (svg +=
-              '<circle cx="' +
-              x +
-              '" cy="' +
-              y +
-              '" r="2" fill="' +
-              c +
-              '" stroke="white" stroke-width="1">' +
-              (w.options?.tooltips==="off"?"":"<title>"+esc(l[i])+" · "+formatValue(w,v[i])+"</title>") +
-              "</circle>"),
-        );
-      svg += "</svg>";
-      if (!l) return svg;
-      const ticks=Array.from({length:5},(_,j)=>formatValue(w,Number((hi-j*(hi-lo)/4).toPrecision(5))));
-      const space=Math.max(44,12+Math.max(...ticks.map(x=>x.length))*7);
-      return '<div class="graph formatted" style="--tick-space:'+space+'px"><div class=ticks>' +
-            ticks.map(x=>"<span>"+x+"</span>").join("") +
-            "</div>" +
-            svg +
-            "<div class=labels>" +
-            l
-              .map((s, i) =>
-                i % Math.ceil(l.length / 7)
-                  ? ""
-                  : "<span>" + esc(s) + "</span>",
-              )
-              .join("") +
-            "</div></div>";
-    }
-    function content(w, i, gradient) {
-      w=project(w);
-      if (w.composition) return renderPlan(w);
-      let { values: v, labels: l, type: t } = w;
-      const colors = chartColors(w);
-      const fmt=n=>formatValue(w,n);
-      const tip=j=>w.options?.tooltips==="off"?"":' title="'+esc(l[j])+" · "+fmt(v[j])+'"';
-      if (t === "kpi")
-        return (
-          "<div class=row><div><b class=value>" +
-          esc(formatCell(w.value,units[sourceOf(w)],w.options)) +
-          "</b>" +
-          (w.note
-            ? '<span class="tag ' +
-              (/^[−-]/.test(w.note) ? "down" : "up") +
-              '">' +
-              esc(w.note) +
-              "</span>"
-            : "") +
-          "</div>" +
-          plot(v, null, gradient, w.style?.color || w.style?.palette ? colors[0] : colors[i%3]) +
-          "</div>"
-        );
-      if (t === "grouped") return groupedBars(w,colors);
-      if (t === "note") return "<p>" + esc(w.note) + "</p>";
-      if (t === "table")
-        return (
-          "<div class=scroll><table><tr>" +
-          l.map((x) => "<th>" + esc(x) + "</th>").join("") +
-          "</tr>" +
-          w.rows
-            .map(
-              (r) =>
-                "<tr>" +
-                r.map((x,j) => "<td>" + esc(formatCell(x,/^(open orders|overdue)$/i.test(l[j])?"orders":null,w.options)) + "</td>").join("") +
-                "</tr>",
-            )
-            .join("") +
-          "</table></div>"
-        );
-      if (t === "line" && v.length > 1) return plot(v, l, gradient, colors[0],w);
-      if (t === "donut") {
-        let total = v.reduce((a, b) => a + b, 0),
-          p = 0,
-          parts = v.map(
-            (n, j) =>
-              colors[j % 8] + " " + p + "% " + (p += (100 * n) / total) + "%",
-          );
-        return (
-          '<div class=donut><div class=ring style="background:conic-gradient(' +
-          parts +
-          ')"><div class="hole '+(fmt(total).length>6?"long-total":"")+'">' +
-          fmt(total) +
-          "<small>Total</small></div></div><div class=legend>" +
-          l
-            .map(
-              (x, j) =>
-                '<div class=row'+tip(j)+'><i class=dot style="background:' +
-                colors[j % 8] +
-                '"></i>' +
-                esc(x) +
-                "<b class=push>" +
-                fmt(v[j]) +
-                "</b></div>",
-            )
-            .join("") +
-          "</div></div>"
-        );
-      }
-      return (
-        "<br>" +
-        l
-          .map(
-            (x, j) =>
-              "<div class=row"+tip(j)+">" +
-              esc(x) +
-              "<b class=push>" +
-              fmt(v[j]) +
-              '</b></div><div class=track'+tip(j)+'><i style="background:' +
-              (w.style?.color || (w.style?.palette ? colors[j%colors.length] : colors[v[j]<0 ? 2 : 0])) +
-              ";width:" +
-              (Math.abs(v[j]) * 100) / (Math.max(...v.map(Math.abs)) || 1) +
-              '%"></i></div>',
-          )
-          .join("")
-      );
-    }
-    function renderIdeas() {
-      const widgets = state.widgets;
-      const chart = widgets.find(w => w.title.startsWith("Spend by country") && properties[w.type]?.palette)
-        || widgets.find(w => properties[w.type]?.palette && w.type !== "kpi")
-        || widgets.find(w => properties[w.type]?.palette);
-      const id = chart ? widgets.indexOf(chart)+1 : 1;
-      const title = chart?.title || widgets[0].title;
-      const newTitle = /country/i.test(title) ? "Regional spend"
-        : /workout/i.test(title) ? "Activity overview"
-        : /spend/i.test(title) ? "Spending overview" : "Highlights";
-      const palette = chart?.style?.palette === "ocean" ? "sunset" : "ocean";
-      const ideas = [
-        chart ? `Use the ${palette} palette and rename widget ${id} to ${newTitle}`
-          : "Rename widget 1 to Highlights and make its title large",
-        `Make widget ${id} full width and give it a dark background`,
-        `Use a serif font and a large title on widget ${id}`,
-      ];
-      const count=widgets.findIndex(w=>simpleChart(w) && sourceOf(w)==="workouts/category");
-      if (count>=0 && !widgets[count].options?.unit) ideas.push("Show units on each value of widget "+(count+1));
-      const custom=widgets.findIndex(w=>simpleChart(w) && !w.composition && w.values.every(n=>n>=0) && w.values.some(Boolean));
-      const composed=widgets.findIndex(w=>w.composition);
-      if (composed>=0) ideas.push("Restore the standard chart on widget "+(composed+1));
-      else if (custom>=0) ideas.push("Show widget "+(custom+1)+" as a total above tiles with labels, values and shares");
-      if (chart) ideas.push(`Change the colors of ${title.length <= 36 && !title.includes("<|") ? title : "widget "+id}`);
-      const styled = widgets.findIndex(w=>w.style?.background);
-      if (styled>=0 && widgets.some(w=>w.style?.background!==widgets[styled].style.background))
-        ideas.push(`Give all widgets the same background as widget ${styled+1}`);
-      if (widgets.length < 12 && !widgets.some(w=>w.title.startsWith("Spend by country")))
-        ideas.push("Break down spend by country");
-      if (widgets.some(w=>w.type==="line")) ideas.push("Turn the trend into bars");
-      ideas.push(state.title==="Fitness overview" ? "Build a new sourcing dashboard" : "Build a new fitness dashboard");
-      const container = $("ideas");
-      container.replaceChildren(container.querySelector("small"), ...ideas.map(text=>{
-        const button = document.createElement("button");
-        button.textContent = text;
-        return button;
-      }));
-    }
-    // Only model edits pass a command. Keep manual edits, Undo and initial load instant.
-    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-    const activeEffects = new Set();
-    function finishEffects() {
-      for (const effect of activeEffects) effect.finish();
-    }
-    reducedMotion.addEventListener("change",finishEffects);
-    function tween(node,frames,duration=270,delay=0,cleanup) {
-      if (!node || reducedMotion.matches || !node.animate || document.hidden || node.closest('[data-animation="off"]')) {
-        cleanup?.();
-        return;
-      }
-      const effect=node.animate(frames,{duration,delay,fill:"backwards",easing:"cubic-bezier(.2,.75,.25,1)"});
-      activeEffects.add(effect);
-      effect.onfinish=effect.oncancel=()=>{
-        activeEffects.delete(effect);
-        cleanup?.();
-      };
-    }
-    function revealChart(body,type) {
-      if (type==="bar" || type==="grouped") {
-        const grouped=type==="grouped";
-        body.querySelectorAll(grouped ? ".bars span" : ".track i").forEach((bar,i)=>{
-          tween(bar,[
-            {clipPath:grouped ? "inset(100% 0 0 0)" : "inset(0 100% 0 0)"},
-            {clipPath:grouped ? "inset(-22px 0 0 0)" : "inset(0 0 0 0)"}
-          ],320,Math.min(i*14,100));
-        });
-      } else if (type==="line" && body.querySelector(".plot")) {
-        tween(body.querySelector(".plot"),[{clipPath:"inset(-6px 100% -6px -6px)"},{clipPath:"inset(-6px)"}],390);
-      } else if (type==="donut") {
-        tween(body.querySelector(".ring"),[{opacity:0,transform:"scale(.84)"},{opacity:1,transform:"none"}],340);
-        tween(body.querySelector(".legend"),[{opacity:0,transform:"translateX(8px)"},{opacity:1,transform:"none"}]);
-      } else tween(body,[{opacity:0},{opacity:1}]);
-    }
-    function recolor(body,html) {
-      // Interpolate only the marks that changed, leaving labels and axes intact.
-      const template=document.createElement("template");
-      template.innerHTML=html;
-      const marks=".track i,.bars span,.dot,.ring,stop,circle,path[stroke-linejoin]";
-      const fresh=template.content.querySelectorAll(marks);
-      body.querySelectorAll(marks).forEach((node,i)=>{
-        const next=fresh[i];
-        if (node.matches(".ring")) {
-          const gradient=node.style.background;
-          if (gradient===next.style.background) return;
-          node.style.background=next.style.background;
-          const layer=document.createElement("span");
-          layer.className="previous-ring";
-          layer.style.background=gradient;
-          node.append(layer);
-          tween(layer,[{opacity:1},{opacity:0}],320,0,()=>layer.remove());
-        } else if (node instanceof SVGElement) {
-          const attr=node.matches("stop")?"stop-color":node.matches("circle")?"fill":"stroke";
-          const prop=attr==="stop-color"?"stopColor":attr;
-          const from=node.getAttribute(attr),to=next.getAttribute(attr);
-          if (from===to) return;
-          node.setAttribute(attr,to);
-          tween(node,[{[prop]:from},{[prop]:to}],320);
-        } else {
-          const from=node.style.backgroundColor,to=next.style.backgroundColor;
-          if (from===to) return;
-          node.style.backgroundColor=to;
-          tween(node,[{backgroundColor:from},{backgroundColor:to}],310);
-        }
-      });
-    }
-    function cardAttributes(card,w,i) {
-      card.style.setProperty("--w",w.width);
-      card.style.setProperty("--accent",chartColors(w)[0]);
-      for (const key of ["border","shadow","height","spacing","interaction","animation"])
-        card.dataset[key]=w.options?.[key] || "";
-      card.classList.toggle("wide",w.width>=7);
-      for (const key of ["background","font","size"]) card.dataset[key]=w.style?.[key] || "";
-      const button=card.querySelector(".tool");
-      button.setAttribute("aria-label","Edit widget "+(i+1));
-      button.onclick=()=>configure(i);
-    }
-    // Independent of widget positions so moved SVG charts keep unique gradient IDs.
-    let gradientId=0;
-    function newCard(w,i) {
-      const card=document.createElement("article");
-      card.innerHTML='<div class=row><h3></h3><button class=tool>•••</button></div><div class=widget-body></div>';
-      card.querySelector("h3").textContent=w.title;
-      card.querySelector(".widget-body").innerHTML=content(w,i,++gradientId);
-      cardAttributes(card,w,i);
-      return card;
-    }
-    function renderCards(previous,op) {
-      finishEffects();
-      const grid=$("grid"), widgets=state.widgets;
-      if (!op || previous.length!==grid.children.length) {
-        grid.replaceChildren(...widgets.map(newCard));
-        return;
-      }
-      const [action,target]=op;
-      const rows=previous.map((w,i)=>({w,card:grid.children[i]}));
-      if (action==="dashboard") {
-        // A template can already be partly present. Keep identical cards in place.
-        rows.forEach((row,i)=>{
-          if (JSON.stringify(row.w)===JSON.stringify(widgets[i])) return;
-          row.card.remove();
-          rows[i]=null;
-        });
-      }
-      const moved=action==="move" ? rows.splice(Number(target)-1,1)[0] : null;
-      if (moved) rows.splice(op[2]-1,0,moved);
-      const animate=!reducedMotion.matches && !document.hidden && !!grid.animate;
-      for (const [i,row] of rows.entries()) {
-        if (animate && row && (row===moved || action==="remove" || row.w.width!==widgets[i]?.width))
-          row.rect=row.card.getBoundingClientRect();
-      }
-      if (action==="remove") {
-        // The exiting card leaves grid flow immediately. Neighbours never get a transition.
-        for (let i=rows.length-1;i>=0;i--) {
-          const {w,card,rect}=rows[i];
-          if (widgets.includes(w)) continue;
-          rows.splice(i,1);
-          card.remove();
-          if (!animate) continue;
-          card.inert=true;
-          card.setAttribute("aria-hidden","true");
-          Object.assign(card.style,{position:"fixed",zIndex:2,pointerEvents:"none",
-            left:rect.left+"px",top:rect.top+"px",width:rect.width+"px",height:rect.height+"px"});
-          document.body.append(card);
-          tween(card,[{opacity:1,transform:"none"},{opacity:0,transform:"translateY(-7px) scale(.96)"}],185,0,()=>card.remove());
-        }
-      }
-      if (moved) grid.insertBefore(moved.card,rows[op[2]]?.card || null);
-      const geometry=[];
-      widgets.forEach((w,i)=>{
-        const row=rows[i];
-        if (!row) {
-          const card=newCard(w,i);
-          grid.insertBefore(card,grid.children[i] || null);
-          tween(card,[{opacity:0,transform:"translateY(12px) scale(.985)"},{opacity:1,transform:"none"}],
-            320,action==="dashboard"?Math.min(i*35,140):0);
-          return;
-        }
-        const {w:old,card,rect}=row;
-        if (old===w && row!==moved && action!=="remove" && action!=="move") return;
-        const a=old.style || {}, b=w.style || {};
-        const heading=card.querySelector("h3"),body=card.querySelector(".widget-body");
-        if (row===moved || old.width!==w.width) geometry.push({card,rect});
-        card.classList.toggle("blend-background",a.background!==b.background && animate && w.options?.animation!=="off");
-        cardAttributes(card,w,i);
-        if (old===w) return;
-        if (old.title!==w.title || a.size!==b.size || a.font!==b.font) {
-          heading.textContent=w.title;
-          tween(heading,[{opacity:.15,transform:"translateY(5px)"},{opacity:1,transform:"none"}],230);
-        }
-        const bodyChanged=["filter","aggregation","unit","precision","currency","percentage","sort","tooltips"]
-          .some(key=>old.options?.[key]!==w.options?.[key]);
-        const seriesChanged=old.values!==w.values && (JSON.stringify(old.values)!==JSON.stringify(w.values) ||
-          JSON.stringify(old.labels)!==JSON.stringify(w.labels));
-        if (old.type!==w.type || action==="replace" || bodyChanged || old.by!==w.by || seriesChanged ||
-            old.composition!==w.composition || (w.composition && (a.palette!==b.palette || a.color!==b.color))) {
-          body.innerHTML=content(w,i,++gradientId);
-          if (w.composition || bodyChanged) tween(body,[{opacity:.35,transform:"translateY(4px)"},{opacity:1,transform:"none"}]);
-          else revealChart(body,w.type);
-        } else {
-          if (a.palette!==b.palette || a.color!==b.color) recolor(body,content(w,i,gradientId));
-          if (a.font!==b.font) {
-            for (const text of body.querySelectorAll(".ticks,.labels,.legend,.hole,.value,.tag,table,p,.bars small,.row:not(:has(.spark,.dot))"))
-              tween(text,[{opacity:.55},{opacity:1}],210);
-          }
-        }
-      });
-      // Measure only selected cards after layout. Interpolate width without stretching text.
-      if (animate) for (const {card,rect} of geometry) {
-        const to=card.getBoundingClientRect();
-        const dx=rect.left-to.left,dy=rect.top-to.top;
-        if (!dx && !dy && rect.width===to.width) continue;
-        tween(card,[
-          {transform:"translate("+dx+"px,"+dy+"px)",width:rect.width+"px",zIndex:1},
-          {transform:"translate(0,0)",width:to.width+"px",zIndex:1}
-        ],340);
-      }
-    }
-    function render(phase,previous,op) {
-      revision++;
-      renderIdeas();
-      $("title").textContent = state.title;
-      $("undo").disabled = !historyStack.length;
-      renderCards(previous,op);
-      phase?.("Save dashboard");
-      try {
-        localStorage.mosaic = JSON.stringify(state);
-      } catch {}
-    }
-    function apply(s, phase, op) {
-      const previous=state.widgets;
-      historyStack.push(state);
-      if (historyStack.length > 30) historyStack.shift();
-      state = s;
-      phase?.("Build dashboard DOM");
-      render(phase,previous,op);
-    }
-    $("undo").onclick = () => {
-      state = historyStack.pop();
-      render();
-    };
-    $("reset").onclick = () => apply(initial);
-    $("code").onclick = () => {
-      $("source").textContent = JSON.stringify(state, null, 2);
-      $("spec").showModal();
-    };
-    function configure(i) {
-      const s = structuredClone(state),
-        a = s.widgets,
-        w = a[i],
-        o = $("options");
-      o.innerHTML =
-        "<label>Width<select id=size>" +
-        [3, 4, 5, 6, 7, 8, 9, 12]
-          .map(
-            (n) => '<option value="' + n + '">' + n + " of 12 columns</option>",
-          )
-          .join("") +
-        "</select></label>";
-      $("size").value = w.width;
-      const titleInput = document.createElement("input");
-      titleInput.maxLength=160;
-      titleInput.value=w.title;
-      const label = document.createElement("label");
-      label.append("Title",titleInput);
-      o.prepend(label);
-      const widthLabel=$("size").parentElement;
-      const schema=capabilities(w), current=currentOptions(w), changes={};
-      const groups={};
-      const names={source:"Dataset",grouping:"Group by",filter:"Labels to include or !exclude",unit:"Value units",
-        precision:"Decimal places",percentage:"Share of total",height:"Minimum height",spacing:"Padding",sort:"Sort order"};
-      for (const [group,rules] of Object.entries(schema)) {
-        if (!Object.keys(rules).length) continue;
-        const details=document.createElement("details");
-        const summary=document.createElement("summary");
-        summary.textContent=group[0].toUpperCase()+group.slice(1);
-        const panel=document.createElement("div");
-        groups[group]=panel;
-        panel.className="appearance";
-        details.append(summary,panel);
-        o.append(details);
-        if (group==="layout") panel.append(widthLabel);
-        for (const [key,rule] of Object.entries(rules)) {
-          if (!Object.hasOwn(current,key) || key==="metric" || (key==="grouping" && rules.source)) continue;
-          const input=document.createElement(Array.isArray(rule)?"select":"input");
-          const label=document.createElement("label");
-          input.name=key;
-          if (Array.isArray(rule)) {
-            if (key==="source" && !current.source) input.add(new Option("Saved values",""));
-            for (const value of rule) input.add(new Option(value==="auto" && key==="unit" && units[current.source]
-              ? "Auto ("+units[current.source]+")" : value,value));
-          } else {
-            input.maxLength=160;
-            input.placeholder=w.type==="table"?w.rows.map(r=>r[0]).join(", "):(w.labels || series[current.source]?.labels || []).join(", ");
-          }
-          input.value=current[key];
-          input.oninput=()=>{
-            if (input.value===current[key]) delete changes[key];
-            else changes[key]=input.value;
-          };
-          label.append(names[key] || key[0].toUpperCase()+key.slice(1),input);
-          panel.append(label);
-        }
-      }
-      const fields=groups.appearance;
-      let draft = w;
-      for (const [key,rule] of Object.entries(properties[w.type])) {
-        const label = document.createElement("label");
-        const input = document.createElement(rule==="hex" ? "input" : "select");
-        if (rule==="hex") {
-          input.type="color";
-          input.value=chartColors(w)[0];
-        } else {
-          for (const option of rule) input.add(new Option(option,option));
-          input.value=w.style?.[key] || "default";
-        }
-        input.onchange=()=>{
-          draft=setStyle(draft,key,input.value);
-          if (key==="palette") fields.querySelector("input[type=color]").value=chartColors(draft)[0];
-        };
-        label.append(({size:"Title size",font:"Font",color:"Accent color",palette:"Palette",background:"Background"})[key],input);
-        fields.append(label);
-      }
-      const error=document.createElement("div");
-      error.setAttribute("role","alert");
-      o.append(error);
-      function add(name, fn) {
-        let b = document.createElement("button");
-        b.textContent = name;
-        b.onclick = () => {
-          let updated;
-          try {
-            updated=Object.keys(changes).length?configureOptions(draft,changes):draft;
-            if (updated.composition) validatePlan(updated,updated.composition);
-          } catch (err) { error.textContent=err.message; return; }
-          Object.assign(w,updated);
-          w.width=+$("size").value;
-          w.title=titleInput.value.trim() || updated.title;
-          if (titleInput.value===draft.title) w.title=updated.title;
-          fn();
-          apply(s);
-          $("edit").close();
-        };
-        if (name==="Apply changes") b.className="primary";
-        o.append(b);
-      }
-      if (w.composition) add("Restore standard chart",()=>{delete w.composition});
-      if (["line", "bar", "donut"].includes(w.type))
-        for (let t of ["line", "bar", "donut"])
-          if (
-            t !== w.type &&
-            (t !== "donut" ||
-              (w.values.every((n) => n >= 0) && w.values.some(Boolean)))
-          )
-            add("Use " + t, () => {w.type=t; delete w.composition});
-      if (i) add("← Earlier", () => a.splice(i - 1, 0, ...a.splice(i, 1)));
-      if (i < a.length - 1)
-        add("Later →", () => a.splice(i + 1, 0, ...a.splice(i, 1)));
-      if (a.length > 1) add("Remove", () => a.splice(i, 1));
-      add("Reset appearance", () => {
-        delete w.style;
-        if (w.options) { delete w.options.border; delete w.options.shadow; }
-      });
-      add("Apply changes", () => {});
-      $("edit").showModal();
-    }
-    const base = location.protocol === "file:" ? "http://127.0.0.1:1234" : "";
-    let canStream = !!base, canPrefill = !!base;
-    const usePrefill = id => canPrefill && /^thinkingmachines\/inkling-2-mini$/i.test(id);
-    async function api(path, opts) {
-      const r = await fetch(base + "/v1/" + path, opts);
-      if (path === "models") canPrefill = !!base || r.headers.has("X-Mosaic-Completions");
-      if (path === "models") canStream = !!base || r.headers.has("X-Mosaic-Stream");
-      const d = await r.json();
-      if (!r.ok || d.error)
-        throw Error(d.error?.message || d.error || r.statusText);
-      return d;
-    }
-    try { if (localStorage.mosaicProtocol==="native") $("protocol").value="native"; } catch {}
-    function showRoute() {
-      $("route").textContent = !model ? "" : $("protocol").value==="native" ?
-        " · Native functions" : usePrefill(model) ? " · Inkling compact" : " · Compact chat";
-    }
-    $("protocol").onchange=()=>{
-      try { localStorage.mosaicProtocol=$("protocol").value; } catch {}
-      showRoute();
-    };
-    function selectModel() {
-      model = $("models").value;
-      showRoute();
-      $("status").textContent = model || "Select local model";
-      $("status").classList.toggle("on", !!model);
-      try {
-        localStorage.model = model;
-      } catch {}
-    }
-    async function connect() {
-      $("health").textContent = "Checking server…";
-      $("models").innerHTML = '<option value="">Choose a model</option>';
-      try {
-        const ids = (
-          await api("models", { signal: AbortSignal.timeout(5000) })
-        ).data
-          .map((x) => x.id)
-          .filter((x) => !x.includes("embed"));
-        for (const id of ids) $("models").add(new Option(id, id));
-        let saved;
-        try {
-          saved = localStorage.model;
-        } catch {}
-        $("models").value = ids.includes(saved)
-          ? saved
-          : ids.find((x) => /inkling.*(?:mini.*2|2.*mini)/i.test(x)) || "";
-        $("health").textContent = ids.length
-          ? "Select the model ID used by your server."
-          : "No chat models found.";
-        selectModel();
-      } catch (e) {
-        model = "";
-        $("route").textContent = "";
-        $("status").classList.remove("on");
-        $("status").textContent = "Server offline · Settings";
-        $("health").textContent =
-          "Connection failed. " + e.message.slice(0, 180);
-      }
-    }
-    $("models").onchange = selectModel;
-    $("refresh").onclick = connect;
-    $("status").onclick = () => $("settings").showModal();
-    $("ideas").onclick = (e) => {
-      if (e.target.tagName === "BUTTON") {
-        $("promptBox").value = e.target.textContent;
-        $("promptBox").focus();
-      }
-    };
-    // The initial inventory excludes datasets. Reads can request a local sample.
-    const workoutGroups = [
-      ["Strength", [42, 51, 48, 56, 53, 39, 31]],
-      ["Cardio", [34, 28, 39, 33, 41, 27, 24]],
-      ["Yoga", [18, 22, 16, 23, 21, 25, 29]],
-    ];
-    const days = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-    const series = {
-      "workouts/day": {title:"Daily workouts", labels:days,
-        values:days.map((_,i) => workoutGroups.reduce((n,g) => n + g[1][i],0))},
-      "workouts/category": {title:"Workouts by category", labels:workoutGroups.map(g=>g[0]),
-        values:workoutGroups.map(g=>g[1].reduce((a,b)=>a+b))},
-      "spending/month": initial.widgets[3],
-      "spending/category": initial.widgets[4],
-      "spending/country": {title:"Spend by country ($K)", labels:["Mexico","Vietnam","India"],values:[980,840,660]},
-      "overdue/supplier": {title:"Overdue orders by supplier",
-        labels:initial.widgets[5].rows.map(r=>r[0]),values:initial.widgets[5].rows.map(r=>r[3])},
-    };
-    function makeChart(type,metric,by) {
-      const data = series[metric + "/" + by];
-      if (type === "grouped" && metric === "workouts" && ["category","day"].includes(by))
-        return {type,by,title:"Workouts by category and day",width:12};
-      if (!data || !["bar","line","donut"].includes(type))
-        throw Error("Unsupported chart or dataset. Try spending by month or workouts by day.");
-      return {type, title:data.title, labels:[...data.labels], values:[...data.values], width:6};
-    }
-    // Identify older snapshots by their data, independent of their editable title.
-    const simpleChart = w=>["bar","line","donut"].includes(w.type);
-    const kpiSources={"spending/total":initial.widgets[0],"orders/count":initial.widgets[1],"delivery/on-time":initial.widgets[2]};
-    function sourceOf(w) {
-      if (w.type==="kpi") return Object.keys(kpiSources).find(key=>kpiSources[key].value===w.value &&
-        JSON.stringify(kpiSources[key].values)===JSON.stringify(w.values)) || "";
-      if (w.type==="grouped") return "workouts/"+w.by;
-      if (!simpleChart(w)) return "";
-      return Object.keys(series).find(key=>series[key].labels.length===w.labels.length &&
-        w.labels.every((label,i)=>series[key].labels[i]===label && series[key].values[i]===w.values[i])) || "";
-    }
-    const units={"spending/total":"$M","orders/count":"orders","delivery/on-time":"%",
-      "workouts/day":"workouts","workouts/category":"workouts",
-      "spending/month":"$M","spending/country":"$K","spending/category":"%","overdue/supplier":"orders"};
-    const optionGroups={
-      data:{source:Object.keys(series),metric:["spending","workouts","overdue"],
-        grouping:["day","category","country","month","supplier"],aggregation:["sum","average","min","max"],filter:"label list"},
-      formatting:{unit:["default","auto","none","workouts","orders","$K","$M","%"],
-        precision:["auto","0","1","2","3","4"],currency:["default","auto","USD","none"],percentage:["off","on"]},
-      appearance:{border:["default","none","accent","dashed"],shadow:["default","none","soft","strong"]},
-      layout:{height:["auto","medium","tall"],spacing:["default","compact","roomy"]},
-      behavior:{sort:["default","asc","desc","label"],tooltips:["on","off"],interaction:["none","highlight"],animation:["on","off"]}
-    };
-    const optionsCatalog=Object.assign({},...Object.values(optionGroups));
-    function capabilities(w) {
-      const chart=simpleChart(w), grouped=w.type==="grouped", source=sourceOf(w);
-      const schema=structuredClone(optionGroups);
-      Object.assign(schema.appearance,properties[w.type],{title:"text"});
-      schema.layout.width=[3,4,5,6,7,8,9,12];
-      schema.layout.position="moveWidget";
-      if (!chart && !grouped) {
-        schema.data=w.type==="table"?{filter:"label list"}:w.type==="kpi"?{source:Object.keys(kpiSources)}:{};
-        schema.formatting=w.type==="note"?{}:{precision:schema.formatting.precision,unit:["default","auto","none"]};
-        if (source==="spending/total") schema.formatting.currency=optionGroups.formatting.currency;
-        delete schema.behavior.tooltips;
-        if (w.type!=="table") delete schema.behavior.sort;
-      } else {
-        if (grouped) {
-          schema.data={grouping:["day","category"],filter:"label list"};
-        } else if (!source.startsWith("workouts/")) delete schema.data.aggregation;
-        schema.formatting.unit=[...new Set(["default","auto","none",units[source]].filter(Boolean))];
-        if (!units[source]?.startsWith("$")) delete schema.formatting.currency;
-      }
-      return schema;
-    }
-    function currentOptions(w) {
-      const source=sourceOf(w), [metric,grouping]=source.split("/");
-      const defaults={source,metric,grouping,filter:""};
-      const fields=Object.assign({},...Object.values(capabilities(w)));
-      return Object.fromEntries(Object.keys(optionsCatalog).filter(k=>Object.hasOwn(fields,k))
-        .map(k=>[k,w.options?.[k] ?? defaults[k] ?? fields[k][0]]));
-    }
-    function configureOptions(w,changes) {
-      const options={...w.options};
-      const {source,metric,grouping,...rest}=changes;
-      if (source!==undefined || metric!==undefined || grouping!==undefined) {
-        const [oldMetric,oldGroup]=sourceOf(w).split("/");
-        const key=source ?? ((metric || oldMetric)+"/"+(grouping || oldGroup));
-        const [m,g]=key.split("/");
-        const kpi=w.type==="kpi";
-        if (!Object.hasOwn(kpi?kpiSources:series,key) || (metric && metric!==m) || (grouping && grouping!==g) ||
-            !(kpi || simpleChart(w) || w.type==="grouped")) throw Error("Choose a supported local metric and grouping.");
-        if (sourceOf(w)!==key) {
-          const chart=kpi?kpiSources[key]:makeChart(w.type,m,g);
-          w={...w,...chart,width:w.width,title:kpi || w.title===series[sourceOf(w)]?.title?chart.title:w.title};
-          for (const k of ["filter","aggregation","currency"]) delete options[k];
-          if (options.unit!=="auto" && options.unit!=="none") delete options.unit;
-        }
-      }
-      const allowed=Object.assign({},...Object.values(capabilities(w)));
-      for (const [k,v] of Object.entries(rest)) {
-        if (!Object.hasOwn(optionsCatalog,k) || !Object.hasOwn(allowed,k)) throw Error("Unsupported widget option "+k);
-        if (k==="filter") {
-          if (typeof v!=="string" || v.length>160 || v.includes("<|")) throw Error("Use a short list of labels.");
-          if (!v || v==="all") delete options.filter;
-          else options.filter=v;
-          continue;
-        }
-        const rule=allowed[k], value=String(v);
-        if (k==="unit" && value==="auto" && !units[sourceOf(w)] && w.type!=="table")
-          throw Error("This chart has no known unit. Choose a local dataset first.");
-        if (!rule.includes(value)) throw Error("Choose "+rule.join(", ")+" for "+k+".");
-        if (value===rule[0]) delete options[k];
-        else options[k]=value;
-      }
-      const next={...w,options};
-      project(next); // Validate filters and derived values before any state is published.
-      if (next.composition) validatePlan(next,next.composition);
-      return next;
-    }
-    function project(w) {
-      const o=w.options || {}, source=sourceOf(w);
-      const labels=w.type==="table" ? w.rows.map(r=>r[0]) : w.type==="grouped" ? series[source].labels : w.labels;
-      if (!labels || !labels.length) return w;
-      const column=w.type==="table"?w.rows[0].findIndex(x=>Number.isFinite(parseFloat(x))):-1;
-      const filter=(o.filter || "").toLowerCase();
-      const names=filter.replace(/^!/,"").split(",").map(x=>x.trim());
-      if (filter && names.some(n=>!labels.some(l=>l.toLowerCase()===n)))
-        throw Error("Filter by existing labels. Available labels include "+labels.slice(0,7).join(", ")+".");
-      const records=labels.map((label,i)=>{
-        let value=w.type==="table"?w.rows[i][Math.max(0,column)]:w.type==="grouped"?series[source].values[i]:w.values[i];
-        if (o.aggregation) {
-          const points=source==="workouts/day" ? workoutGroups.map(g=>g[1][i]) : workoutGroups[i][1];
-          value=o.aggregation==="average" ? value/points.length : Math[o.aggregation](...points);
-        }
-        return {label,value,i};
-      }).filter(r=>!filter || names.includes(r.label.toLowerCase())!==filter.startsWith("!"));
-      if (!records.length) throw Error("This filter would hide every row.");
-      if (o.sort==="label") records.sort((a,b)=>a.label.localeCompare(b.label));
-      if (["asc","desc"].includes(o.sort)) records.sort((a,b)=>(o.sort==="desc"?-1:1)*
-        (w.type==="table"?String(a.value).localeCompare(String(b.value),"en",{numeric:true}):a.value-b.value));
-      if (w.type==="table") return {...w,rows:records.map(r=>w.rows[r.i])};
-      const total=records.reduce((n,r)=>n+r.value,0);
-      if (w.type==="donut" && !total) throw Error("A donut needs at least one positive value.");
-      if (o.percentage==="on" && (total<=0 || records.some(r=>r.value<0)))
-        throw Error("Shares require nonnegative values and a positive total.");
-      return {...w,source,labels:records.map(r=>r.label),indices:records.map(r=>r.i),
-        values:records.map(r=>o.percentage==="on"?100*r.value/total:r.value),total};
-    }
-    function formatCell(raw,unit,o={}) {
-      const parts=String(raw).match(/^(\$?)(-?\d[\d,]*(?:\.\d+)?)([KM%]?)$/);
-      if (!parts) return raw;
-      const [,symbol,number,suffix]=parts, n=Number(number.replaceAll(",",""));
-      if (!Number.isFinite(n)) return raw;
-      const text=o.precision?n.toLocaleString("en-US",{minimumFractionDigits:+o.precision,
-        maximumFractionDigits:+o.precision,useGrouping:number.includes(",")}):number;
-      if (o.unit==="none") return text+(suffix==="%"?"":suffix);
-      return (o.currency==="none"?"":symbol)+text+suffix+(unit==="orders" && o.unit==="auto"?(n===1?" order":" orders"):"");
-    }
-    function formatValue(w,n) {
-      const o=w.options || {}, unit=units[w.source];
-      const percent=o.percentage==="on";
-      const digits=o.precision ?? (percent || o.aggregation==="average" ? "1" : undefined);
-      const number=digits ? n.toFixed(+digits) : String(Number(n.toPrecision(6)));
-      if (percent) return number+"%";
-      if (unit?.startsWith("$") && (o.currency==="USD" || o.currency==="auto" || (o.unit && o.unit!=="none")))
-        return (o.currency==="none"?"":"$")+number+unit.slice(1);
-      if (unit==="%" && o.unit!=="none") return number+"%";
-      if (o.unit && o.unit!=="none" && unit && !unit.startsWith("$"))
-        return number+" "+(n===1?unit.slice(0,-1):unit);
-      return number;
-    }
-    function groupedBars(w,colors) {
-      const by=w.by;
-      const labels = by==="category" ? workoutGroups.map(g=>g[0]) : days;
-      const groups = by==="category" ? days.map((d,i)=>[d,workoutGroups.map(g=>g[1][i])]) : workoutGroups;
-      const max = Math.max(...groups.flatMap(g=>w.indices.map(i=>g[1][i])));
-      const formatted=n=>formatValue(w,w.options?.percentage==="on"?100*n/w.total:n);
-      const cellWidth=10+Math.max(...groups.flatMap(g=>g[1].map(n=>formatted(n).length)))*7;
-      const gap=cellWidth>34?' style="--bar-width:30px;--bar-gap:'+(cellWidth-30)+'px"':"";
-      return '<div class="clusters"'+gap+'>' + w.indices.map(i =>
-        '<div style="min-width:'+groups.length*cellWidth+'px"><div class="bars">' + groups.map(([name,values],j) =>
-          '<span '+(w.options?.tooltips==="off"?"":'title="'+labels[i]+' · '+name+' · '+formatted(values[i])+'"')+' style="background:'+colors[j]+
-          ';height:'+values[i]*100/max+'%"><small>'+formatted(values[i])+'</small></span>'
-        ).join("") + '</div>'+labels[i]+'</div>').join("") + '</div><div class="row">' +
-        groups.map(([name],i)=>'<i class="dot" style="background:'+colors[i]+'"></i>'+name).join("")+'</div>';
-    }
-    // The model chooses a presentation. The browser owns all values, markup and styles.
-    const sectionKinds=["total","average","highest","lowest","tiles","rows"];
-    const fieldKinds=["rank","label","value","share","bar","dot"];
-    const planSchema={type:"object",additionalProperties:false,required:["sections","fields","columns"],properties:{
-      sections:{type:"array",items:{type:"string",enum:sectionKinds},maxItems:5},
-      fields:{type:"array",items:{type:"string",enum:fieldKinds},maxItems:6},
-      columns:{type:"integer",enum:[1,2,3,4]}
-    }};
-    function compositionRequest(run,w,a) {
-      const view=project(w);
-      a.layoutPrompt='Design one custom chart body. Return JSON only. Choose ordered sections from total, average, highest, lowest, tiles, rows. '+
-        'At most one repeating section (tiles or rows). Its ordered fields can be rank (descending value), dot, label, value, share (% of visible total), bar. Include label and value for items. Choose 1-4 columns for tiles. No duplicates. '+
-        'Use empty sections if the request needs other data or unsupported elements. Example: {"sections":["highest","rows"],"fields":["rank","label","bar","value"],"columns":1}. '+
-        'Local chart metadata: '+JSON.stringify({type:w.type,items:view.values.length,unit:units[view.source],current:w.composition});
-      return {model:run.model,temperature:0,stream:!run.legacy,stream_options:run.legacy?undefined:{include_usage:true},
-        reasoning_effort:"none",max_tokens:384,
-        messages:[{role:"system",content:a.layoutPrompt},{role:"user",content:run.prompt}],
-        response_format:{type:"json_schema",json_schema:{name:"widget_layout",strict:true,schema:planSchema}}};
-    }
-    function validatePlan(w,plan) {
-      const list=(a,allowed,max)=>Array.isArray(a) && a.length<=max &&
-        new Set(a).size===a.length && a.every(k=>allowed.includes(k));
-      if (!simpleChart(w) || !plan || typeof plan!=="object" || Object.keys(plan).length!==3 ||
-          !list(plan.sections,sectionKinds,5) || !list(plan.fields,fieldKinds,6) ||
-          ![1,2,3,4].includes(plan.columns)) throw Error("Invalid custom layout. No changes applied.");
-      const {sections,fields}=plan;
-      if (!sections.length) throw Error("This request needs elements or data outside the custom layout tools.");
-      const repeat=sections.filter(s=>s==="rows" || s==="tiles");
-      if (repeat.length>1 || (repeat.length && !(fields.includes("label") && fields.includes("value"))))
-        throw Error("Use one set of tiles or rows with labels and values.");
-      const values=project(w).values;
-      if (fields.includes("share") && (!values.some(Boolean) || values.some(n=>n<0)))
-        throw Error("Shares require nonnegative data and a positive total.");
-      return plan;
-    }
-    function renderPlan(w) {
-      const {sections,fields,columns}=w.composition;
-      const palette=chartColors(w), sum=w.values.reduce((a,b)=>a+b,0), max=Math.max(...w.values.map(Math.abs)) || 1;
-      const items=w.values.map((n,i)=>({n,label:esc(w.labels[i]),ink:palette[i%palette.length]}));
-      const ranked=[...items].sort((a,b)=>b.n-a.n);
-      const display=n=>formatValue(w,n).replace(/ (workouts?|orders?)$/,' <span class="suffix">$1</span>');
-      function item(r,tile) {
-        const value=formatValue(w,r.n), rank=ranked.findIndex(x=>x.n===r.n)+1;
-        const parts={label:"<span>"+r.label+"</span>",value:"<strong>"+display(r.n)+"</strong>",
-          dot:'<i class=dot style="background:var(--ink)"></i>',rank:"<small>#"+rank+"</small>",
-          share:"<small>"+(100*r.n/sum).toFixed(1)+"%</small>",
-          bar:'<div class=track><i style="background:var(--ink);width:'+Math.abs(r.n)*100/max+'%"></i></div>'};
-        const tip=w.options?.tooltips==="off"?"":' title="'+r.label+' · '+value+'"';
-        return '<div class="'+(tile?"tile":"custom-row")+'" style="--ink:'+r.ink+'"'+tip+'>'+
-          fields.map(k=>parts[k]).join("")+"</div>";
-      }
-      return '<div class=composition>'+sections.map(s=>{
-        if (s==="tiles" || s==="rows") {
-          const tile=s==="tiles", ordered=fields.includes("rank") && !w.options?.sort ? ranked : items;
-          return '<div class="'+s+'" style="--cols:'+Math.min(columns,items.length)+'">'+ordered.map(r=>item(r,tile)).join("")+"</div>";
-        }
-        const r=s==="highest"?ranked[0]:s==="lowest"?ranked.at(-1):null;
-        const value=r?r.n:s==="average"?sum/items.length:sum;
-        return '<div class=stat style="--ink:'+(r?.ink || palette[0])+'"><small>'+s[0].toUpperCase()+s.slice(1)+
-          (r?" · "+r.label:"")+"</small><strong>"+display(value)+"</strong></div>";
-      }).join("")+"</div>";
-    }
-    function appearanceRequest(q) {
-      if (/^(remove|delete|move|add|replace|build)\b/i.test(q)) return false;
-      return /\b(colou?rs?|recolou?r|palette|theme|background|rename|title|font|typeface|typography|serif|mono|dark|light|ocean|sunset|forest|red|blue|green|teal|orange|purple|pink|yellow|black|white)\b|#[0-9a-f]{6}/i.test(q);
-    }
-    function editPrompt(q) {
-      const widgets = state.widgets.map((w,i) => (i+1)+" "+w.title+" ("+w.type+")");
-      if (appearanceRequest(q)) {
-        const catalog = [...new Set(state.widgets.map(w=>properties[w.type]))].map(props=>
-          state.widgets.filter(w=>properties[w.type]===props).map(w=>w.type)
-            .filter((type,i,types)=>types.indexOf(type)===i).join("/")+" supports "+
-          Object.entries(props).map(([k,v])=>k+"="+(Array.isArray(v)?v.join("|"):"#RRGGBB or color name")).join(", "));
-        return `Return one flat JSON array only. Widgets: ${widgets.join(", ")}
-Use ["set",id,"property","value"] with numeric id. Append every requested property and value to the SAME array.
-All widgets support title for renaming and width in columns (3,4,5,6,7,8,9,12). Half width is 6. If asked to rename without a new title, choose a short different descriptive title.
-${catalog.join("\n")}
-Use ocean palette for unspecified colors. For larger title use size large. For unsupported edits use ["clarify"].
-Example: change colors and rename widget 2 to Expenses => ["set",2,"palette","ocean","title","Expenses"].`;
-      }
-      return `Return one flat JSON array only. Never output data or prose.
-Widgets: ${widgets.join(", ")}
-Grid 12 columns. Use only existing numeric IDs. If unknown or unsupported use ["clarify"].
-Chart types: bar, line, donut, grouped (clustered workouts by day). Metrics and groupings: spending by month (default), country or category; workouts by day (default) or category; overdue by supplier.
-Forms: ["remove",id] ["resize",id,width] ["update",id,"bar"] ["add","type","metric","by"] ["replace",id,"type","metric","by"] ["move",id,position] ["dashboard","fitness"] ["dashboard","sourcing"].
-Position is 1-based. Optional final width for move. Use dashboard only for an explicit new dashboard. Add creates a new widget. For a trend use the line chart.`;
-    }
-    function editDashboard(op,q,validatedTargets=false,literalPalette=false) {
-      const invalid = () => {throw Error("Couldn't identify a supported edit. Specify one widget and its changes.");};
-      if (!Array.isArray(op) || !op.every(x=>typeof x==="string" || Number.isInteger(x))) invalid();
-      const [action,id,arg] = op;
-      if (appearanceRequest(q) && !["style","set"].includes(action))
-        throw Error("Choose a widget and a title, palette, color, background, font or title size.");
-      const widgets = state.widgets.slice();
-      const width = n => [3,4,5,6,7,8,9,12].includes(n) ? n : invalid();
-      const explicit = q.match(/\bwidget\s*#?\s*(\d+)/i);
-      if (!validatedTargets && explicit && Number(explicit[1]) !== id) invalid();
-      if (action==="dashboard" && op.length===2 && /dashboard/i.test(q)) {
-        if (id==="sourcing" && /sourcing/i.test(q)) return initial;
-        if (id!=="fitness" || !/fitness/i.test(q)) invalid();
-        return {title:"Fitness overview", widgets:[
-          makeChart("line","workouts","day"), makeChart("donut","workouts","category"),
-          makeChart("grouped","workouts","day")]};
-      }
-      if (action==="add" && op.length===4) {
-        if (widgets.length>=12) throw Error("Remove a widget before adding another.");
-        widgets.push(makeChart(...op.slice(1)));
-      } else {
-        if (!Number.isInteger(id) || id<1 || id>widgets.length) invalid();
-        const w = widgets[id-1];
-        if (action==="style" || action==="set") {
-          // Validate the whole patch before publishing one dashboard snapshot.
-          if (op.length<4 || op.length%2) invalid();
-          const patch = new Map();
-          for (let i=2;i<op.length;i+=2) {
-            const key=op[i], value=op[i+1];
-            if (typeof key!=="string" || patch.has(key)) invalid();
-            if (key==="width") patch.set(key,width(value));
-            else if (typeof value==="string") patch.set(key,value.trim());
-            else invalid();
-          }
-          if (/\brename\b/i.test(q) && (!patch.has("title") || patch.get("title")===w.title))
-            throw Error("The new title was missing. Include a new name for the widget.");
-          if (/\b(change|switch|update) (the )?colou?rs?\b/i.test(q) && !patch.has("palette") && !patch.has("color") && !patch.has("background"))
-            throw Error("The edit omitted the color change. Try specifying a palette.");
-          const settings={};
-          for (const [key,value] of patch) {
-            if (!Object.hasOwn(optionsCatalog,key)) continue;
-            settings[key]=value;
-            patch.delete(key);
-          }
-          let draft=Object.keys(settings).length?configureOptions(w,settings):w;
-          if (patch.has("view")) {
-            if (patch.get("view")!=="standard") invalid();
-            draft={...draft};
-            delete draft.composition;
-            patch.delete("view");
-          }
-          // Apply the palette first because it clears any previous accent.
-          if (patch.has("palette")) {
-            const names=Object.keys(palettes);
-            const next=names[(names.indexOf(w.style?.palette || "default")+1)%names.length];
-            const value=patch.get("palette").toLowerCase();
-            const cycle=value==="next" || (value==="ocean" && !literalPalette && !/\b(ocean|sunset|forest|default)\b/i.test(q));
-            draft=setStyle(draft,"palette",cycle ? next : value);
-            patch.delete("palette");
-          }
-          for (const [key,value] of patch) {
-            if (key==="title") {
-              if (!value || value.length>160 || value.includes("<|")) throw Error("Use a title of 1–160 characters without model control tokens.");
-              draft={...draft,title:value};
-            } else if (key==="width") draft={...draft,width:value};
-            else draft=setStyle(draft,key,value.toLowerCase());
-          }
-          widgets[id-1]=draft;
-        } else if (action==="remove" && op.length===2 && widgets.length>1 && /\b(remove|delete|drop|hide|discard|get rid of|take out)\b/i.test(q))
-          widgets.splice(id-1,1);
-        else if (action==="resize" && op.length===3)
-          widgets[id-1] = {...w,width:width(arg)};
-        else if (action==="move" && [3,4].includes(op.length) && Number.isInteger(arg) && arg>=1 && arg<=widgets.length) {
-          widgets.splice(id-1,1);
-          widgets.splice(arg-1,0,op.length===4 ? {...w,width:width(op[3])} : w);
-        } else if (action==="replace" && op.length===5 && /replace|swap|instead/i.test(q))
-          widgets[id-1] = {...makeChart(...op.slice(2)),width:w.width};
-        else if (action==="update" && op.length===3 && !/\badd\b/i.test(q)) {
-          if (w.type==="grouped") widgets[id-1] = {...makeChart(arg,"workouts",w.by || "day"),width:w.width,style:w.style};
-          else if (arg==="grouped" && /workout/i.test(w.title)) widgets[id-1] = {...makeChart(arg,"workouts","day"),style:w.style};
-          else {
-            const types = ["line","bar","donut"];
-            if (!types.includes(w.type) || !types.includes(arg)) invalid();
-            widgets[id-1] = normalize({widgets:[{...w,type:arg,composition:undefined}]}).widgets[0];
-          }
-        } else invalid();
-      }
-      return {...state,widgets};
-    }
-    // Both wire formats produce the same commands. Resolve references against
-    // the original dashboard, then publish one snapshot only after validation.
-    const textField = {type:"string"};
-    const targetField = {description:'Widget ID, IDs, "all" or "charts"',
-      anyOf:[{type:"integer"},textField,{type:"array",items:{type:"integer"}}]};
-    const patchFields = Object.fromEntries(["background","font","size","palette","color","title","view",...Object.keys(optionsCatalog)]
-      .map(k=>[k,textField]));
-    patchFields.width={anyOf:[{type:"integer"},textField]};
-    function tool(name,description,fields,required=Object.keys(fields)) {
-      return {type:"function",function:{name,description,parameters:{
-        type:"object",properties:fields,required,additionalProperties:false}}};
-    }
-    const nativeTools = [
-      tool("getWidgets","List widget IDs, titles and types",{}),
-      tool("getProperties","Read selected fields before deciding. Data is read-only.",
-        {targets:targetField,fields:{type:"array",items:textField}},["targets"]),
-      tool("setProperties","Apply one or more properties. Use @ID.property for copies.",
-        {targets:targetField,properties:{type:"object",properties:patchFields,additionalProperties:false}}),
-      tool("composeWidget","Last resort for a custom arrangement inside a single bar, line or donut. Keeps the data.",{id:{type:"integer"}}),
-      tool("addWidget","Add a local chart",{type:textField,metric:textField,by:textField}),
-      tool("removeWidgets","Remove specified widgets",{targets:targetField}),
-      tool("updateChart","Change chart type",{id:{type:"integer"},type:textField}),
-      tool("replaceWidget","Replace with local chart",{id:{type:"integer"},type:textField,metric:textField,by:textField}),
-      tool("moveWidget","Move to one-based position",{id:{type:"integer"},position:{type:"integer"},width:{type:"integer"}},["id","position"]),
-      tool("dashboard","Open a requested template",{name:{enum:["fitness","sourcing"],type:"string"}}),
-      tool("clarify","Use if ambiguous or unsupported",{}),
-    ];
-    function nativeCommand(call) {
-      const name=call.function.name, args=JSON.parse(call.function.arguments);
-      const spec=nativeTools.find(t=>t.function.name===name)?.function.parameters;
-      if (!spec || !args || Array.isArray(args) || typeof args!=="object" ||
-          spec.required.some(k=>!Object.hasOwn(args,k)) ||
-          Object.keys(args).some(k=>!Object.hasOwn(spec.properties,k))) throw Error("Invalid tool arguments.");
-      const {targets,fields,properties:p,id,type,metric,by}=args;
-      switch(name) {
-        case "getWidgets": return ["list"];
-        case "composeWidget": return ["compose",id];
-        case "getProperties":
-          if (fields!==undefined && !Array.isArray(fields)) throw Error("Expected a field list.");
-          return ["get",targets,...(fields || [])];
-        case "setProperties":
-          if (!p || typeof p!=="object" || Array.isArray(p)) throw Error("Invalid properties.");
-          return ["set",targets,...Object.entries(p).flat()];
-        case "addWidget": return ["add",type,metric,by];
-        case "removeWidgets": return ["remove",targets];
-        case "updateChart": return ["update",id,type];
-        case "replaceWidget": return ["replace",id,type,metric,by];
-        case "moveWidget": return ["move",id,args.position,...(args.width===undefined?[]:[args.width])];
-        case "dashboard": return ["dashboard",args.name];
-        case "clarify": return ["clarify"];
-      }
-    }
-    function targetIds(target) {
-      const ids = state.widgets.map((_,i)=>i+1);
-      if (target==="all") return ids;
-      if (target==="charts") return ids.filter(id=>["bar","line","grouped","donut"].includes(state.widgets[id-1].type));
-      const selected=Array.isArray(target) ? target : typeof target==="string" && /^\d+(,\s*\d+)*$/.test(target)
-        ? target.split(",").map(Number) : [target];
-      if (!selected.length || new Set(selected).size!==selected.length || selected.some(id=>!ids.includes(id)))
-        throw Error("Unknown or duplicate widget ID.");
-      return selected;
-    }
-    function describeWidget(id) {
-      const w=state.widgets[id-1];
-      if (!w) throw Error("Missing reference widget.");
-      const {title,type,width,style,options,composition,...data}=w;
-      if (type==="grouped") Object.assign(data,{days,groups:workoutGroups});
-      const fields={id,title,type,width,background:"default",font:"default",size:"default"};
-      if (properties[type].palette) Object.assign(fields,{palette:"default",
-        color:type==="kpi" && !style?.palette ? colors[(id-1)%3] : chartColors(w)[0]});
-      Object.assign(fields,style);
-      fields.backgroundHex={dark:"#20293d",light:"#eff3fc",default:"#ffffff"}[fields.background];
-      const schema=capabilities(w);
-      if (simpleChart(w)) schema.layout.view=["standard","composeWidget"];
-      const result={...fields,...data,data,style:style || {},...currentOptions(w),position:id,
-        sourceUnit:units[sourceOf(w)] || null,view:composition?"custom":"standard",composition:composition || null,schema};
-      // A known setting may become applicable after a dataset change.
-      for (const key of Object.keys(optionsCatalog)) if (!Object.hasOwn(result,key)) result[key]=null;
-      for (const [group,rules] of Object.entries(schema)) {
-        const selected=Object.fromEntries(Object.keys(rules).map(k=>[k,result[k]]));
-        result[group]=group==="data"?{...data,...selected}:selected;
-      }
-      return result;
-    }
-    function readFields(target,fields) {
-      if (fields.some(k=>typeof k!=="string")) throw Error("Invalid field.");
-      const result={};
-      for (const id of targetIds(target)) {
-        const w=describeWidget(id);
-        result[id]=Object.fromEntries((fields.length?fields:Object.keys(w).filter(k=>!Object.hasOwn(optionGroups,k))).map(k=>{
-          if (!Object.hasOwn(w,k)) throw Error("Unavailable field on widget "+id+": "+k);
-          return [k,w[k]];
-        }));
-      }
-      if (JSON.stringify(result).length>12000) throw Error("Select fewer fields or widgets.");
-      return result;
-    }
-    function executeTool(op,q,reads=[]) {
-      if (!Array.isArray(op)) throw Error("Invalid tool command.");
-      const [action,target,...rest]=op;
-      if (action==="list" && op.length===1) return {result:state.widgets.map((w,i)=>[i+1,w.title,w.type])};
-      if (action==="get") return {result:readFields(target,rest)};
-      if (action==="compose") {
-        const ids=targetIds(target), [id]=ids;
-        const w=state.widgets[id-1];
-        if (rest.length || ids.length!==1 || !w || !simpleChart(w) ||
-            [...q.matchAll(/\bwidget\s*#?\s*(\d+)/gi)].some(m=>+m[1]!==id))
-          throw Error("Choose one bar, line or donut widget for a custom layout.");
-        return {compose:id};
-      }
-      if (action==="clarify") throw Error("Please specify the widget and a supported change.");
-      if (!["set","style","remove"].includes(action)) {
-        const id=["resize","move","update","replace"].includes(action) && typeof target==="string" &&
-          /^\d+$/.test(target) ? Number(target) : target;
-        return {next:editDashboard([action,id,...rest],q)};
-      }
-      const ids=targetIds(target);
-      if (!ids.length) throw Error("No matching widgets.");
-      const numbers=[...q.matchAll(/\bwidget\s*#?\s*(\d+)/gi)].map(m=>Number(m[1]));
-      const requestedList=q.match(/\bwidgets\s+((?:#?\d+\s*(?:,\s*(?:and\s+)?|and\s+))+#?\d+)/i);
-      if (requestedList) {
-        const requested=requestedList[1].match(/\d+/g).map(Number);
-        if (requested.length!==ids.length || requested.some(id=>!ids.includes(id)))
-          throw Error("The returned IDs don't match the requested widgets.");
-      }
-      const broad=/\b(all|every|each|both|rest|others|across|widgets|charts|those)\b/i.test(q);
-      if (ids.length>1 && !broad && numbers.length<2) throw Error("Please confirm which widgets to change.");
-      if (action==="remove") {
-        if (rest.length || ids.length===state.widgets.length || !/\b(remove|delete|drop|hide|discard|get rid of|take out)\b/i.test(q))
-          throw Error("Specify widgets to remove and keep at least one.");
-        if (numbers.some(n=>!ids.includes(n))) throw Error("Removal target mismatch.");
-        return {next:{...state,widgets:state.widgets.filter((_,i)=>!ids.includes(i+1))}};
-      }
-      const sources=new Set();
-      const resolved=rest.map((v,i)=>{
-        if (i%2===0) return v;
-        if (rest[i-1]==="precision" && Number.isInteger(v)) return String(v);
-        if (typeof v!=="string") return v;
-        if (rest[i-1]==="width" && /^\d+$/.test(v)) return Number(v);
-        const ref=v.match(/^@(\d+)\.([a-z]+)$/i);
-        if (!ref) return v;
-        const source=Number(ref[1]), key=ref[2];
-        if (key!==rest[i-1] || !Object.hasOwn(patchFields,key)) throw Error("Invalid property reference.");
-        sources.add(source);
-        return readFields(source,[key])[source][key];
-      });
-      const copy=/\b(same|copy|match|like|from)\b/i.test(q);
-      // A previous read can supply a literal value instead of @id.property.
-      if (copy && rest.length===2) {
-        for (const read of reads) for (const [id,fields] of Object.entries(read)) {
-          if (Object.hasOwn(fields,rest[0]) && fields[rest[0]]===resolved[1]) sources.add(Number(id));
-        }
-      }
-      if (numbers.some(n=>!ids.includes(n) && !sources.has(n))) throw Error("Widget ID mismatch.");
-      if (copy && /\bbackgrounds?\b/i.test(q) && /\b(all|every|rest|other)\b/i.test(q)) {
-        const quoted=q.match(/["“]([^"”]+)["”]/)?.[1]?.toLowerCase();
-        const matches=quoted ? state.widgets.flatMap((w,i)=>w.title.toLowerCase().includes(quoted)?[i+1]:[]) : numbers;
-        if (matches.length>1 || (quoted && !matches.length)) throw Error("Identify the source by widget number.");
-        if (!sources.size || (matches.length && !sources.has(matches[0])) || resolved[0]!=="background")
-          throw Error("Could not verify the source background. Specify the source widget number.");
-      }
-      if (ids.length>1 && /\b(except|excluding)\b/i.test(q) && target==="all")
-        throw Error("Explicit exclusions need a list of IDs.");
-      if (rest.length<2 || rest.length%2) throw Error("Expected complete property pairs.");
-      if (/\bunits?\b/i.test(q) && !/\b(rename|title)\b/i.test(q) &&
-          resolved.includes("title") && !resolved.includes("unit"))
-        throw Error("The model tried to rename the chart. Ask to show units on each value.");
-      const widgets=state.widgets.slice();
-      for (const id of ids) {
-        if (rest.length===2 && rest[1]==="@"+id+"."+rest[0]) continue;
-        widgets[id-1]=editDashboard(["set",id,...resolved],q,true,copy || sources.size>0).widgets[id-1];
-      }
-      return {next:{...state,widgets},resolved:["set",ids,...resolved]};
-    }
-    function settingsPrompt(q,native) {
-      const catalog=Object.entries(optionsCatalog).map(([k,v])=>k+"="+(Array.isArray(v)?v.join("|"):v)).join(", ");
-      const compose=native?"composeWidget(id)":'["compose",id]';
-      const hint=" For a custom visual arrangement that ordinary settings cannot express (e.g. statistic above tiles, ranked rows with shares), use "+
-        compose+" on one existing line/bar/donut. No new data. If ambiguous, clarify.";
-      if (!/\b(units?|formats?|formatting|precisions?|decimals?|currency|dollars?|usd|percent\w*|shares?|sort\w*|order by|filters?|exclude|only show|group by|grouping|aggregate|aggregation|average|source|metric|borders?|shadows?|spac\w*|padding|compact|roomy|height|tall\w*|tooltip\w*|highlight\w*|interacti\w*|animat\w*|custom|tiles?|rank\w*|layout|standard|restore|summary|leaderboard)\b/i.test(q))
-        return " More settings via schema (data, formatting, appearance, layout, behavior)."+hint;
-      const changeData=/\b(widget|chart)\s*#?\s*\d+/i.test(q) && /\b(by|source|metric|grouping)\b/i.test(q) && !/\b(add|create|new|replace)\b/i.test(q);
-      return "\nSet properties directly: "+catalog+
-        ". Use valid source keys for bar/line/donut. Aggregation only for workouts. Filter comma-separated labels, prefix ! to exclude, all clears. Percentage on shows shares. For units use unit=auto to label each value from the dataset, never rename. Precision is decimal places. Restore original chart via view=standard."+
-        (state.widgets.some(w=>w.type==="kpi")?" KPI sources: spending/total, orders/count, delivery/on-time.":"")+
-        (changeData?" For an existing chart, set source and formatting together in a single edit. Keep its chart type. "+
-          (native?'Use setProperties with source, e.g. "spending/month".':'Example ["set",1,"source","spending/month","currency","USD","precision","1"].'):"")+
-        (native?"":' Example: add units to widget 2 => ["set",2,"unit","auto"].')+hint;
-    }
-    function protocolPrompt(q,native) {
-      const inventory=state.widgets.map((w,i)=>(i+1)+" "+w.title+" ("+w.type+")").join(", ");
-      const shared='Targets: numeric ID, "all", "charts" or comma-separated IDs like "1,3". '+
-        'Copy a property directly with "@4.background" (use actual source ID), never guess its value. '+
-        'For conditions read fields first, then edit only matching IDs. Readable: title,type,width,background,backgroundHex,font,size,palette,color,data,values,labels,rows,schema. '+
-        'Never invent IDs or data. One call per turn. No prose.'+settingsPrompt(q,native);
-      if (native) return "Use the provided dashboard tools. Current inventory: "+inventory+"\n"+shared+
-        "\nUse this inventory directly. Avoid redundant reads. Write immediately when possible."+
-        (/\btrend\b/i.test(q)?" For 'turn the trend into bars' call updateChart on the line widget with type bar.":"")+
-        "\nSet title, width (12 columns), background dark/light/default, font serif/mono/default, size large/small/default, palette ocean/forest/sunset/default or color hex. Change colors defaults to ocean. Charts: line/bar/donut/grouped. Datasets: spending by month/category/country, workouts by day/category, overdue by supplier.";
-      return editPrompt(q)+"\n"+shared+
-        '\n["list"] lists widgets. ["get",target,"field",...] reads. ["set",target,"key",value,...] writes. Copy example ["set","all","background","@2.background"].';
-    }
-    function editRequest(run,q,a,history) {
-      const opts={model:run.model,temperature:0,stream:!run.legacy,
-        stream_options:run.legacy ? undefined : {include_usage:true}};
-      const system=a.retryPrompt || run.system;
-      const messages=[{role:"system",content:system},{role:"user",content:q},...history];
-      if (a.native) return {...opts,messages,tools:nativeTools,tool_choice:"required",max_tokens:256,reasoning_effort:"none"};
-      if (!a.prefill) return {...opts,messages,max_tokens:192,reasoning_effort:"none"};
-      const followup=history.map(m=>"<|message_"+(m.role==="assistant"?"model":"user")+"|><|content_text|>"+
-        m.content.replaceAll("<|","< |")+"<|end_message|>").join("");
-      return {...opts,max_tokens:96,stop:["]"],prompt:
-        "<|message_system|><|content_text|>"+system+"<|end_message|>"+
-        "<|message_system|><|content_text|>Thinking effort level: 0<|end_message|>"+
-        "<|message_user|><|content_text|>"+q+"<|end_message|>"+followup+"<|message_model|><|content_text|>["};
-    }
-    const clock = () => performance.now();
-    const ms = n => n == null ? "—" : n >= 1000 ? (n / 1000).toFixed(2) + " s"
-      : n < 0.1 ? "<0.1 ms" : n.toFixed(n < 10 ? 1 : 0) + " ms";
-    const limit = 50;
-    let historyRuns = [], db, activeRun;
-    function inspectRun() {
-      const box = $("inspection");
-      box.replaceChildren();
-      function line(value, style = "", tag = "p", parent = box) {
-        const el = document.createElement(tag);
-        el.className = style;
-        el.textContent = value;
-        parent.append(el);
-        return el;
-      }
-      const run = historyRuns.find(r => r.id === $("runList").value);
-      if (run) {
-        line(run.prompt);
-        line(ms(run.total) + " · " + run.status, "duration");
-        line(run.model + " · " + new Date(run.date).toLocaleString(), "muted");
-        if (run.native!==undefined) {
-          const calls=run.attempts;
-          const total=key=>calls.length && calls.every(a=>Number.isFinite(a.usage?.[key]))
-            ? calls.reduce((sum,a)=>sum+a.usage[key],0) : "—";
-          line([run.native ? "Native functions" : "Compact JSON",
-            calls.length+" model call"+(calls.length===1?"":"s"),
-            "Total input "+total("prompt_tokens"),"Total output "+total("completion_tokens")].join(" · "));
-        }
-        if (run.error) line(run.error);
-        const longest = run.steps.reduce((a,b) => a.time >= b.time ? a : b);
-        line("Longest step · " + longest.name + " (" + ms(longest.time) + ")");
-        let lastAttempt;
-        for (const step of run.steps) {
-          if (run.attempts.length > 1 && lastAttempt !== step.attempt) {
-            line("Model call "+step.attempt, "muted");
-            lastAttempt = step.attempt;
-          }
-          const row = line("", "phase" + (step === longest ? " slowest" : ""), "div");
-          const share = 100 * step.time / (run.total || 1);
-          line(step.name, "", "div", row);
-          const track = line("", "track", "div", row);
-          line("", "", "div", track).style.width = share + "%";
-          line(ms(step.time), "", "span", row);
-          line(share < 1 ? "<1%" : Math.round(share) + "%", "muted", "span", row);
-        }
-        if (run.frame) line(run.frame, "muted");
-        for (const [i,a] of run.attempts.entries()) {
-          const usage = a.usage || {};
-          const count = usage.completion_tokens;
-          const rate = a.first != null && count > 1 && a.elapsed > a.first
-            ? ((count - 1) * 1000 / (a.elapsed - a.first)).toFixed(1) : "—";
-          line((a.mode || "Full dashboard") + " · Call " + (i+1) + " · Model request " + ms(a.elapsed) +
-            " · First token " + ms(a.first) + " · First output " + ms(a.text));
-          line("Input " + (usage.prompt_tokens ?? "—") + " · Output " + (count ?? "—") +
-            " · Reasoning " + (usage.completion_tokens_details?.reasoning_tokens ?? "—") +
-            " · Est. tokens/s " + rate + " · Finish " + (a.finish || "—"), "muted");
-          if (a.issue) line(a.issue, "muted");
-          if (a.buffered) line("Buffered response. First-token timing unavailable." +
-            (run.legacy ? " Restart Mosaic’s Python launcher and refresh to enable streaming." : ""), "muted");
-          for (const [title, value] of [["Raw response", a.calls || a.raw], [a.layoutPrompt?"Layout plan":a.mode ? "Parsed command" : "Parsed dashboard", a.parsed], ["Tool result",a.result],["Resolved edit",a.resolved],["Retry prompt",a.retryPrompt],["Layout prompt",a.layoutPrompt]]) {
-            if (value == null) continue;
-            const details = line("", "", "details");
-            line(title, "", "summary", details);
-            line(typeof value === "string" ? value : JSON.stringify(value, null, 2), "", "pre", details);
-          }
-        }
-        const details = line("", "", "details");
-        line("System prompt", "", "summary", details);
-        line(run.system, "", "pre", details);
-      } else line("Submit a prompt to see how long each step takes.");
-      line(db ? "Last 50 runs saved in this browser, including prompts and dashboard responses."
-        : "History is available in this tab only.", "muted");
-    }
-    function showRuns() {
-      const list = $("runList");
-      list.replaceChildren();
-      for (const r of historyRuns) list.add(new Option(
-        new Date(r.date).toLocaleTimeString() + " · " + r.status + " · " + ms(r.total) +
-        " · " + r.prompt.slice(0,90), r.id));
-      list.disabled = $("clearRuns").disabled = !historyRuns.length;
-      const r = historyRuns[0];
-      $("latest").textContent = activeRun ? "Running…" : r ?
-        r.status + " · " + ms(r.total) + " · " + historyRuns.length + " saved" : "No runs yet";
-      if ($("runs").open) inspectRun();
-    }
-    $("runs").ontoggle = () => { if ($("runs").open) inspectRun(); };
-    $("runList").onchange = inspectRun;
-    function storageFailed() {
-      db = null;
-      if ($("runs").open) inspectRun();
-    }
-    function saveRun(run) {
-      historyRuns.unshift(run);
-      const old = historyRuns.splice(limit);
-      if (db) {
-        try {
-          const tx = db.transaction("runs","readwrite");
-          tx.onabort = storageFailed;
-          const store = tx.objectStore("runs");
-          store.put(run);
-          for (const r of old) store.delete(r.id);
-        } catch { storageFailed(); }
-      }
-      showRuns();
-    }
-    $("clearRuns").onclick = () => {
-      if (!confirm("Clear all saved run timings, prompts and responses in this browser?")) return;
-      if (db) {
-        const req = db.transaction("runs","readwrite").objectStore("runs").clear();
-        req.onerror = () => alert("Could not clear stored history.");
-      }
-      historyRuns = [];
-      showRuns();
-    };
-    showRuns();
-    try {
-      const open = indexedDB.open("mosaic-timings",1);
-      open.onupgradeneeded = () => open.result.createObjectStore("runs",{keyPath:"id"});
-      open.onsuccess = () => {
-        db = open.result;
-        const read = db.transaction("runs").objectStore("runs").getAll();
-        read.onsuccess = () => {
-          const pending = historyRuns;
-          historyRuns = read.result.sort((a,b) => b.date - a.date);
-          for (const r of pending.reverse()) saveRun(r);
-          showRuns();
-        };
-        read.onerror = storageFailed;
-      };
-    } catch { storageFailed(); }
-
-    async function completion(body, signal, a, phase) {
-      const start = clock();
-      phase("Model request", start);
-      try {
-        const response = await fetch(base + (a.prefill ? "/v1/completions" : "/v1/chat/completions"), {
-          method: "POST", headers: {"Content-Type":"application/json"}, signal, body
-        });
-        a.buffered = !response.headers.get("content-type")?.includes("text/event-stream");
-        if (a.buffered || !response.ok) {
-          const data = await response.json();
-          if (!response.ok || data.error) throw Error(data.error?.message || data.error || response.statusText);
-          a.usage = data.usage;
-          a.finish = data.choices?.[0]?.finish_reason;
-          a.calls = data.choices?.[0]?.message?.tool_calls;
-          a.raw = data.choices?.[0]?.text ?? data.choices?.[0]?.message?.content ?? "";
-          return;
-        }
-        const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-        let pending = "";
-        try {
-          while (true) {
-            const {done,value} = await reader.read();
-            if (done) throw Error("Model stream ended before completion.");
-            const lines = (pending + value).split("\n");
-            pending = lines.pop();
-            for (const line of lines) {
-              if (!line.startsWith("data:")) continue;
-              const payload = line.slice(5).trim();
-              if (payload === "[DONE]") return;
-              const event = JSON.parse(payload);
-              if (event.error) throw Error(event.error.message || event.error);
-              if (event.usage) a.usage = event.usage;
-              const choice = event.choices?.[0], delta = a.prefill ? {content:choice?.text} : choice?.delta;
-              if (choice?.finish_reason) a.finish = choice.finish_reason;
-              const hasOutput=delta?.content || delta?.tool_calls?.length;
-              if (hasOutput || delta?.reasoning_content || delta?.reasoning) {
-                const now = clock();
-                const first = a.first == null;
-                if (first) {
-                  a.first = now - start;
-                  phase(hasOutput ? "Generate & stream" : "Before answer text", now, "Wait for first token");
-                }
-                if (hasOutput) {
-                  if (a.text == null && !first) phase("Generate & stream", now);
-                  a.text ??= now - start;
-                  a.raw += delta.content || "";
-                  for (const part of delta.tool_calls || []) {
-                    a.calls ??= [];
-                    if (part.index!==0) throw Error("Expected one tool call at a time.");
-                    const call=a.calls[0] ??= {type:"function",function:{name:"",arguments:""}};
-                    if (part.id) call.id=part.id;
-                    call.function.name+=part.function?.name || "";
-                    call.function.arguments+=part.function?.arguments || "";
-                  }
-                }
-              }
-            }
-          }
-        } finally { reader.cancel().catch(() => {}); }
-      } finally { a.elapsed = clock() - start; }
-    }
-
-    // A second frame gives the browser a paint opportunity. Never hang in a hidden tab.
-    function waitForFrame() {
-      return new Promise(resolve => {
-        let frame;
-        const finish = value => {
-          cancelAnimationFrame(frame);
-          clearTimeout(timer);
-          resolve(value);
-        };
-        const timer = setTimeout(() => finish(false), 500);
-        if (document.hidden) return finish(false);
-        frame = requestAnimationFrame(() => {
-          frame = requestAnimationFrame(() => finish(!document.hidden));
-        });
-      });
-    }
-
-    $("promptBox").addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
-      event.preventDefault();
-      if (!event.repeat && !controller) $("ask").requestSubmit();
-    });
-    $("ask").onsubmit = async (e) => {
-      const start = clock();
-      e.preventDefault();
-      if (controller) {
-        controller.abort();
-        return;
-      }
-      if (!model) {
-        $("settings").showModal();
-        return;
-      }
-      const q = $("promptBox").value.trim();
-      if (!q) return;
-      const rev = revision,
-        msg = $("msg"),
-        chosen = model;
-      const native=$("protocol").value==="native";
-      const run = {id: crypto.randomUUID(), date: Date.now(), model: chosen,
-        prompt:q, native, system:protocolPrompt(q,native), attempts:[], steps:[], legacy:!canStream};
-      const fast = !native && usePrefill(chosen);
-      let previous = start, name = "Prepare request", attempt = 1, timedOut = false;
-      function phase(next, now = clock(), label = name) {
-        run.steps.push({name:label, time:now-previous, attempt});
-        previous = now;
-        name = next;
-      }
-      activeRun = run;
-      $("latest").textContent = "Running…";
-      controller = new AbortController();
-      const timer = setTimeout(() => { timedOut = true; controller?.abort(); }, 175000);
-      $("send").textContent = "Stop";
-      msg.textContent = "";
-      try {
-        if (/<\|/.test(q+run.system)) throw Error("Unsupported model control token.");
-        const history=[], seen=new Set(), reads=[];
-        let retry=false;
-        for (let i=0;i<5;i++) {
-          const prefill = fast && !retry;
-          const a = {raw:"",mode:native ? "Native functions" : prefill ? "Inkling compact" : "Compact chat",prefill,native};
-          run.attempts.push(a);
-          if (retry) a.retryPrompt=run.system+(native ? "\nCall exactly one function." : "\nReturn one flat JSON array only.");
-          const body=JSON.stringify(editRequest(run,q,a,history));
-          await completion(body,controller.signal,a,phase);
-          phase("Parse command");
-          if (controller.signal.aborted || rev !== revision || $("edit").open)
-            throw Error("Dashboard changed while generating. Submit again.");
-          try {
-            if (native) {
-              if (!["stop","tool_calls"].includes(a.finish) || a.calls?.length!==1)
-                throw Error("Expected a single native function call.");
-              a.parsed=nativeCommand(a.calls[0]);
-            } else {
-              if (a.finish!=="stop") throw Error("Incomplete model output.");
-              const text=a.raw.trim();
-              a.parsed=JSON.parse(prefill ? (text.startsWith("[") ? text : "["+text)+"]" : text);
-              if (Array.isArray(a.parsed) && a.parsed.length===1 && Array.isArray(a.parsed[0]))
-                a.parsed=a.parsed[0];
-              if (!Array.isArray(a.parsed)) throw Error("Expected an edit array.");
-            }
-          } catch(err) {
-            a.issue=err.message;
-            if (retry || i===4) throw err;
-            retry=true;
-            phase("Prepare repair");
-            attempt++;
-            $("latest").textContent="Retrying command…";
-            continue;
-          }
-          phase("Tool · "+String(a.parsed[0]).slice(0,30));
-          let {result,next,resolved,compose}=executeTool(a.parsed,q,reads);
-          if (compose) {
-            if (i===4) throw Error("Request limit reached before composition.");
-            phase("Prepare custom layout");
-            attempt++;
-            $("latest").textContent="Designing custom layout…";
-            const w=state.widgets[compose-1];
-            const plan={raw:"",mode:"Custom layout",native:false,prefill:false};
-            run.attempts.push(plan);
-            const body=compositionRequest(run,w,plan);
-            await completion(JSON.stringify(body),controller.signal,plan,phase);
-            phase("Validate custom layout");
-            if (controller.signal.aborted || rev!==revision || $("edit").open)
-              throw Error("Dashboard changed while generating. Submit again.");
-            if (plan.finish!=="stop") throw Error("Incomplete layout. No changes applied.");
-            plan.parsed=validatePlan(w,JSON.parse(plan.raw));
-            const widgets=state.widgets.slice();
-            widgets[compose-1]={...w,composition:plan.parsed};
-            next={...state,widgets};
-          }
-          a.resolved=resolved;
-          if (result) {
-            a.result=result;
-            if (a.parsed[0]==="get") reads.push(result);
-            const key=JSON.stringify(a.parsed);
-            if (seen.has(key) || i===4) throw Error("Read limit reached. No changes applied.");
-            seen.add(key);
-            const content=JSON.stringify(result);
-            if (native) history.push({role:"assistant",content:null,tool_calls:a.calls},
-              {role:"tool",tool_call_id:a.calls[0].id,content});
-            else history.push({role:"assistant",content:key},
-              {role:"user",content:"Tool data: "+content+"\nNow return the requested edit only."});
-            phase("Prepare follow-up");
-            attempt++;
-            $("latest").textContent="Read widget properties · Preparing edit…";
-            continue;
-          }
-          phase("Update state");
-          apply(next, phase, a.parsed);
-          clearTimeout(timer);
-          $("send").disabled = true;
-          msg.textContent = "";
-          if ($("promptBox").value.trim() === q) $("promptBox").value = "";
-          phase("Wait for frame");
-          const framed = await waitForFrame();
-          run.frame = framed ? "Frame time estimates visibility using two animation frames. It includes browser scheduling."
-            : "Frame unavailable (tab hidden or delayed). Total ends at the dashboard update.";
-          run.status = "Applied";
-          if (framed) phase(null);
-          break;
-        }
-      } catch (err) {
-        phase(null);
-        run.status = timedOut ? "Timed out" : controller.signal.aborted ? "Stopped" : "Failed";
-        run.error = timedOut ? "Generation timed out." : controller.signal.aborted
-          ? "Generation stopped." : err.message.slice(0, 300);
-        msg.textContent = run.error;
-      } finally {
-        clearTimeout(timer);
-        controller = null;
-        $("send").disabled = false;
-        $("send").textContent = "Generate";
-        run.total = previous - start;
-        activeRun = null;
-        $("timing").textContent = chosen + " · " + run.status + " · " + ms(run.total);
-        saveRun(run);
-      }
-    };
-    try { state=normalize(JSON.parse(localStorage.mosaic)); } catch {}
-    render();
-    connect();
-  </script>
+  <script src="vendor/vega.min.js"></script>
+  <script src="vendor/vega-lite.min.js"></script>
+  <script src="planner.js"></script>
 </html>

@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "none",
+    "outFile": "planner.js",
+    "noEmitOnError": true,
+    "skipLibCheck": true,
+    "noImplicitReturns": true
+  },
+  "files": [
+    "src/types.d.ts",
+    "src/data/analytics.ts",
+    "src/charts/vega.ts",
+    "src/ai/planner.ts",
+    "src/charts/components.ts",
+    "src/core/state.ts",
+    "src/core/styles.ts",
+    "src/core/normalize.ts",
+    "src/charts/render.ts",
+    "src/ui/suggestions.ts",
+    "src/ui/cards.ts",
+    "src/ui/history.ts",
+    "src/ui/editor.ts",
+    "src/ai/connection.ts",
+    "src/data/catalog.ts",
+    "src/data/options.ts",
+    "src/charts/format.ts",
+    "src/charts/layout.ts",
+    "src/core/edits.ts",
+    "src/ai/tools.ts",
+    "src/ai/decision.ts",
+    "src/ai/mobius.ts",
+    "src/ui/timings.ts",
+    "src/ai/stream.ts",
+    "src/ui/voice.ts",
+    "src/main.ts"
+  ]
+}

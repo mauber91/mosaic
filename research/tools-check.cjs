@@ -13,6 +13,38 @@ const assert=require("node:assert/strict");
     assert.equal(await page.inputValue("#protocol"),"native");
     await page.evaluate(()=>{
       const check=(ok,label)=>{if(!ok)throw Error(label)};
+      const original = JSON.stringify(state);
+      const palettePrompt = "Use the ocean palette for all the widgets";
+      const paletteCommand = ["set","all","palette","ocean"];
+      for (const q of ["play pallet to the entire dashboard to any that of your choosing",
+        "Give the whole dashboard an ocean palette", "Use ocean throughout", "Use ocean everywhere"]) {
+        const edit=executeTool(paletteCommand,q);
+        check(edit.next.widgets.every(w=>w.style.palette==="ocean"),q);
+      }
+      const tableHeader = document.querySelector("th");
+      const originalHeaderColor = getComputedStyle(tableHeader).backgroundColor;
+      const paletteEdit = executeTool(paletteCommand,palettePrompt);
+      apply(paletteEdit.next,undefined,paletteCommand);
+      check(state.widgets.every(w=>w.style.palette==="ocean"),"palette applied to every widget");
+      check(getComputedStyle(tableHeader).backgroundColor!==originalHeaderColor,"table header shows palette");
+      check(normalize(JSON.parse(localStorage.mosaic)).widgets.at(-1).style.palette==="ocean","table palette persists");
+      $("undo").click();
+      check(JSON.stringify(state)===original,"palette undo");
+      const customBackground = ["set","all","background","#E4D8A8"];
+      const customEdit = executeTool(customBackground,"Give all widgets a muted yellow background");
+      apply(customEdit.next,undefined,customBackground);
+      check(state.widgets.every(w=>w.style.background==="#e4d8a8"),"custom background applied to all widgets");
+      check(describeWidget(6).backgroundHex==="#e4d8a8","custom background read");
+      check(normalize(JSON.parse(localStorage.mosaic)).widgets[0].style.background==="#e4d8a8","custom background persists");
+      const darkCustom = ["set",4,"background","#101c32"];
+      apply(executeTool(darkCustom,"Set the background of widget 4 to #101c32").next,undefined,darkCustom);
+      const matched = executeTool(["set","all","background","@4.background"],"Match all backgrounds to widget 4");
+      check(matched.next.widgets.every(w=>w.style.background==="#101c32"),"copy custom background");
+      const card = document.getElementById("grid").children[3];
+      check(card.dataset.tone==="dark" && card.style.getPropertyValue("--widget-text")==="#ffffff","text contrast for dark custom color");
+      $("undo").click();
+      $("undo").click();
+      check(JSON.stringify(state)===original,"custom background undo");
       state=editDashboard(["dashboard","fitness"],"fitness dashboard");
       state.widgets.push({...makeChart("bar","spending","country"),style:{background:"dark",palette:"ocean"}});
       render();
@@ -36,6 +68,10 @@ const assert=require("node:assert/strict");
       check(executeTool(["set","charts","font","mono"],"mono font for all charts").next.widgets.every(w=>w.style.font==="mono"),"chart selector");
       for (const [cmd,q] of [
         [["remove","all"],"remove all widgets"],
+        [["remove","1,2"],"remove widget 1"],
+        [paletteCommand,"Use ocean on widget 1"],
+        [paletteCommand,"Give chart 2 the ocean palette"],
+        [paletteCommand,"Use ocean everywhere except the trend"],
         [["set","all","background","@99.background"],copy],
         [["set","all","background","dark"],copy],
         [["set","1,2","width",6],"resize widgets 1 and 3"],

@@ -38,7 +38,7 @@ const assert=require("node:assert/strict");
       reject(()=>set("all","unit","workouts"),"mixed units");
       reject(()=>set(3,"filter","Missing"),"filter");
       reject(()=>set(3,"source","unknown"),"dataset");
-      reject(()=>set(3,"precision",7),"precision");
+      reject(()=>set(3,"precision",15),"precision");
       reject(()=>executeTool(["compose","all"],"design widgets"),"composition target");
       check(snapshot===JSON.stringify(state),"partial update");
       set(3,"unit","auto","animation","off","border","dashed","shadow","soft","spacing","roomy","height","tall");

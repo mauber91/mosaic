@@ -1,0 +1,18 @@
+{
+  "name": "mosaic",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "watch": "tsc --watch",
+    "start": "npm run build && python start.py --no-browser",
+    "test": "npm run build && node research/data-check.cjs && node research/hybrid-check.cjs && node research/widget-check.cjs && node research/tools-check.cjs && node research/voice-check.cjs && node research/freedom-check.cjs && node research/motion-check.cjs && node research/mobius-check.cjs",
+    "compare": "node research/routing-check.cjs hybrid mobius mobius-only compact --compare"
+  },
+  "devDependencies": {
+    "@types/dom-speech-recognition": "^0.0.12",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}
