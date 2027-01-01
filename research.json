@@ -1,0 +1,11 @@
+{
+  "title": "Mosaic",
+  "question": "Can a small local model edit a dashboard quickly without changing the wrong widgets?",
+  "overview": "Mosaic lets people build and edit dashboards in plain language. I’m comparing how local models inspect widgets, choose tools and apply a single validated edit.",
+  "status": "Ongoing",
+  "phase": "Tool protocols and hybrid routing",
+  "update": "In 36 paired browser trials with Inkling 2 Mini, compact JSON was faster every time. Median completion time was 361.5 ms versus 1,365 ms for native function calls. Both methods applied all 33 valid edits correctly.",
+  "next": "Compare hybrid routing and MOBIUS on the same edits, including requests for missing widgets.",
+  "report": "research/protocols.md",
+  "figures": []
+}
